@@ -13076,14 +13076,14 @@
       "gols": 10
     },
     {
-      "jogador": "Lopez",
+      "jogador": "Mauricio",
       "time": "Palmeiras",
       "sigla": "PAL",
       "posicao": "Nao informado",
       "gols": 10
     },
     {
-      "jogador": "Mauricio",
+      "jogador": "Lopez",
       "time": "Palmeiras",
       "sigla": "PAL",
       "posicao": "Nao informado",
@@ -17701,8 +17701,8 @@
       }
     }
   ],
-  "dados_atualizados_em": "2026-11-30T01:27:49.332588+00:00",
-  "dados_verificados_em": "2026-12-01T02:09:40.323413+00:00",
+  "dados_atualizados_em": "2026-12-01T19:20:48.088433+00:00",
+  "dados_verificados_em": "2026-12-01T19:20:48.088574+00:00",
   "dados_desatualizados": false,
   "agenda_desatualizada": false,
   "historico_desatualizado": false,
@@ -17727,6 +17727,6 @@
     "artilheiro": "Kevin Viveros",
     "artilheiro_gols": 21
   },
-  "agenda_atualizada_em": "2026-12-01T02:09:40.319353+00:00",
+  "agenda_atualizada_em": "2026-12-01T19:20:48.085302+00:00",
   "historico_atualizado_em": "2026-11-26T09:32:31.378522+00:00"
 }
