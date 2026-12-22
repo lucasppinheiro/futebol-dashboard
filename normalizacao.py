@@ -42,6 +42,17 @@ def _safe_int(value: Any, default: int = 0) -> int:
         return default
 
 
+def ordenar_artilharia(artilharia: list[dict[str, Any]]) -> None:
+    """Ordena por gols e desempata por nome, sem depender da ordem da fonte."""
+    artilharia.sort(
+        key=lambda jogador: (
+            -_safe_int(jogador.get("gols")),
+            str(jogador.get("jogador") or ""),
+            str(jogador.get("time") or ""),
+        )
+    )
+
+
 def _validar_forma_dashboard(dados: Any) -> None:
     if not isinstance(dados, dict):
         raise DadosInvalidosError("dados deve ser um objeto")
@@ -84,13 +95,7 @@ def normalizar_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
         jogador["time"] = nome_popular_cbf(sigla, str(jogador.get("time") or ""))
         jogador["posicao"] = normalizar_posicao_jogador(jogador.get("posicao"))
 
-    artilharia.sort(
-        key=lambda jogador: (
-            -_safe_int(jogador.get("gols")),
-            str(jogador.get("jogador") or ""),
-            str(jogador.get("time") or ""),
-        )
-    )
+    ordenar_artilharia(artilharia)
 
     partidas = dados.setdefault("partidas", [])
     partidas.sort(

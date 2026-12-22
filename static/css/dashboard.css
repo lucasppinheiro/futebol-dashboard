@@ -87,7 +87,7 @@ h1, h2 { font-family: var(--display-font); letter-spacing: -0.01em; }
 .classification-update { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-muted); font-size: 0.62rem; white-space: nowrap; }
 .classification-update i { width: 6px; height: 6px; border-radius: 50%; background: var(--green-bright); }
 .classification-update.is-stale i { background: var(--yellow); }
-.verification-warning { color: var(--ink-muted); font-size: 0.78rem; margin: 0 0 12px; }
+.late-results-warning { color: var(--ink-muted); font-size: 0.78rem; margin: 0 0 12px; }
 .data-empty { padding: 28px; border: 1px dashed #bfcac2; background: var(--surface-soft); text-align: center; }
 .data-empty strong { font-size: 0.9rem; }
 .data-empty p { max-width: 560px; margin: 5px auto 0; color: var(--ink-soft); font-size: 0.72rem; }
@@ -135,8 +135,7 @@ tr[data-zona="rebaixamento"] .rank-mark { border-color: var(--zone-reb); }
 .club-cell { display: inline-flex; max-width: calc(100% - 44px); align-items: center; gap: 10px; vertical-align: middle; text-decoration: none; }
 .club-cell img { width: 30px; height: 30px; }
 .club-cell span { display: grid; min-width: 0; }
-.club-cell strong { overflow: hidden; font-size: 0.76rem; text-overflow: ellipsis; }
-.club-cell small { color: var(--ink-muted); font-size: 0.54rem; }
+.club-cell strong { font-size: 0.76rem; line-height: 1.2; }
 .club-cell:hover strong { color: var(--blue); }
 .metric-value { display: block; font-variant-numeric: tabular-nums; }
 .metric-record-label { display: block; margin-top: 1px; color: var(--positive); font-size: 0.43rem; font-weight: 650; letter-spacing: 0.03em; line-height: 1.15; text-transform: uppercase; }
@@ -157,7 +156,7 @@ tr[data-zona="rebaixamento"] .rank-mark { border-color: var(--zone-reb); }
 .match-card header span, .match-card header strong { color: var(--ink-muted); font-family: "Inter", sans-serif; font-size: 0.49rem; text-transform: uppercase; }
 .match-card header strong { color: var(--green); }
 .match-team { display: grid; min-height: 39px; grid-template-columns: minmax(0, 1fr) 28px 18px; gap: 7px; align-items: center; color: var(--ink); text-decoration: none; }
-.match-team span { overflow: hidden; font-size: 0.63rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.match-team span { font-size: 0.63rem; font-weight: 650; line-height: 1.2; }
 .match-team img { width: 26px; height: 26px; }
 .match-team b { text-align: right; font-family: "Inter", sans-serif; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .match-team:hover span { color: var(--blue); }
@@ -175,8 +174,7 @@ tr[data-zona="rebaixamento"] .rank-mark { border-color: var(--zone-reb); }
 .scorers-table td > strong { font-size: 0.77rem; }
 .scorer-club { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .scorer-club img { width: 28px; height: 28px; }
-.scorer-club span { display: grid; font-size: 0.7rem; }
-.scorer-club small { color: var(--ink-muted); font-size: 0.52rem; }
+.scorer-club span { font-size: 0.7rem; line-height: 1.2; }
 .scorer-club:hover { color: var(--blue); }
 .scorer-goals strong { color: var(--green); font-family: "Inter", sans-serif; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .scorer-goals span { margin-left: 4px; color: var(--ink-muted); font-size: 0.54rem; }
@@ -352,7 +350,6 @@ tr[data-zona="rebaixamento"] .rank-mark { border-color: var(--zone-reb); }
     .favorite-toggle { width: 44px; height: 44px; }
     .club-cell { max-width: calc(100% - 78px); gap: 7px; }
     .club-cell img { width: 27px; height: 27px; }
-    .club-cell strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
     .row-expand { display: inline-grid; width: 44px; height: 44px; padding: 0; place-items: center; border: 0; background: transparent; color: var(--ink-muted); vertical-align: middle; }
     .row-expand svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform 180ms ease; }
     .row-expand[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -373,7 +370,6 @@ tr[data-zona="rebaixamento"] .rank-mark { border-color: var(--zone-reb); }
     .scorers-table th, .scorers-table td { padding-inline: 8px; }
     .scorers-table th:first-child, .scorers-table td:first-child { width: 54px; }
     .scorers-table th:last-child, .scorers-table td:last-child { width: 62px; }
-    .scorer-club span { max-width: 94px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .scorer-goals span { display: none; }
     .chart-figure { padding-top: 16px; }
     .chart-canvas, .chart-figure:nth-child(2) .chart-canvas, .chart-figure:nth-child(3) .chart-canvas { height: 290px; }
@@ -394,10 +390,9 @@ tr[data-zona="rebaixamento"] .rank-mark { border-color: var(--zone-reb); }
 
 @media (max-width: 390px) {
     .edition-shell { width: calc(100% - 18px); }
-    .standings-table .club-cell img, .standings-table .club-cell small { display: none; }
+    .standings-table .club-cell img { display: none; }
     .standings-table .col-team { min-width: 144px; }
     .scorer-club img { display: none; }
-    .scorer-club span { max-width: 78px; }
     .compare-summary { gap: 8px; }
     .compare-team strong { font-size: 0.78rem; }
 }

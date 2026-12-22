@@ -29,7 +29,7 @@ def test_build_static_aplica_site_base_path(monkeypatch, tmp_path):
     assert 'data-ui="brasileirao-dashboard"' in index_html
     assert 'class="site-header"' in index_html
     assert 'id="round-track"' in index_html
-    assert "Verificado em" in index_html
+    assert "Atualizado em" in index_html
     assert "Classificação atual" in index_html
     dados = build_static.app_module.carregar_dados(permitir_refresh=False)
     assert f"rodadaAtual: {dados['info']['rodada_atual']}" in index_html

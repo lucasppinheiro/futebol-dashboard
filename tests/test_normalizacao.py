@@ -42,7 +42,7 @@ def test_normaliza_artilharia_dentro_do_dashboard():
 
     normalizar_dados_dashboard(dados)
 
-    assert dados["classificacao"][0]["time"] == "Athletico Paranaense"
+    assert dados["classificacao"][0]["time"] == "Athletico-PR"
     assert dados["classificacao"][0]["estado"] == "PR"
     assert dados["classificacao"][0]["escudo"] == "static/img/escudos/normalizados/CAP.png"
     assert dados["classificacao"][1]["time"] == "B"

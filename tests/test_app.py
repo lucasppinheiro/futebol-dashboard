@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import threading
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -74,7 +75,7 @@ class TestRotaWeb:
         assert b"Brasileir" in resp.data
         assert b"site-header" in resp.data
         assert b"Jogos da Rodada" in resp.data
-        assert b"Verificado em" in resp.data
+        assert b"Atualizado em" in resp.data
         assert b"Top 20 do Brasileir" in resp.data
 
     def test_index_identifica_dinamicamente_a_fonte_da_classificacao(self, client):
@@ -122,7 +123,7 @@ class TestRotaWeb:
         assert 'class="club-achievement"' not in html
         assert 'class="mobile-leader-label"' not in html
         assert 'class="metric-record-label"' in html
-        assert "Verificado em" in html
+        assert "Atualizado em" in html
 
     def test_classificacao_explica_as_cores_das_zonas(self, client):
         html = client.get("/").get_data(as_text=True)
@@ -1026,18 +1027,81 @@ class TestAPIHealth:
         assert dados["dados_refresh_necessario"] is True
 
 
-def test_painel_avisa_apos_seis_horas_sem_verificacao(client, monkeypatch, dados_json_validos):
-    dados_json_validos["dados_verificados_em"] = "2026-09-14T15:00:00+00:00"
-    app_module.normalizar_dados_dashboard(dados_json_validos)
-    monkeypatch.setattr(app_module, "carregar_dados", lambda: dados_json_validos)
-    instante = datetime(2026, 9, 14, 21, tzinfo=timezone.utc).timestamp()
+def _painel_em(client, monkeypatch, dados, agora):
+    app_module.normalizar_dados_dashboard(dados)
+    monkeypatch.setattr(app_module, "carregar_dados", lambda: dados)
+    monkeypatch.setattr(app_module.time, "time", lambda: agora)
+    return client.get("/").get_data(as_text=True)
 
-    def html_em(agora):
-        monkeypatch.setattr(app_module.time, "time", lambda: agora)
-        return client.get("/").get_data(as_text=True)
 
-    assert 'id="verification-warning" hidden' in html_em(instante - 1)
-    html = html_em(instante)
-    assert 'id="verification-warning" hidden' not in html
-    assert "14/09/2026 às 12:00" in html
-    assert "classificacoesPorRodada" not in html
+def _partida_aberta(dados, inicio):
+    mandante, visitante = dados["classificacao"][:2]
+    return {
+        "id": 12,
+        "rodada": 38,
+        "inicio_em": inicio,
+        "status": "agendada",
+        "mandante": mandante["sigla"],
+        "visitante": visitante["sigla"],
+        "placar": {"mandante": None, "visitante": None},
+    }
+
+
+def test_painel_avisa_quando_resultado_passa_de_quatro_horas(client, monkeypatch, dados_json_validos):
+    dados_json_validos["dados_atualizados_em"] = "2026-09-14T15:00:00+00:00"
+    dados_json_validos["info"]["campeonato_finalizado"] = False
+    dados_json_validos["partidas"] = [_partida_aberta(dados_json_validos, "2026-09-14T19:00:00Z")]
+    prazo = datetime(2026, 9, 14, 23, tzinfo=timezone.utc).timestamp()
+
+    antes = _painel_em(client, monkeypatch, dados_json_validos, prazo - 1)
+    depois = _painel_em(client, monkeypatch, dados_json_validos, prazo)
+
+    assert 'id="late-results-warning" hidden' in antes
+    assert f'data-deadline="{int(prazo * 1000)}"' in antes
+    assert 'id="late-results-warning" hidden' not in depois
+    assert "Resultados podem estar atrasados." in depois
+    assert "14/09/2026 às 12:00" in depois
+    assert "Atualizado em" in depois
+    assert "Verificado em" not in depois
+
+
+def test_painel_de_campeonato_encerrado_nunca_avisa_atraso(client, monkeypatch, dados_json_validos):
+    dados_json_validos["dados_atualizados_em"] = "2026-12-03T15:00:00+00:00"
+    dados_json_validos["info"]["campeonato_finalizado"] = True
+
+    html = _painel_em(client, monkeypatch, dados_json_validos, datetime(2027, 1, 20, tzinfo=timezone.utc).timestamp())
+
+    assert "late-results-warning" not in html
+    assert "is-stale" not in html
+
+
+def test_refresh_bem_sucedido_sem_mudanca_nao_se_repete_antes_do_intervalo(monkeypatch, tmp_path, dados_json_validos):
+    arquivo = tmp_path / "dados.json"
+    arquivo.write_text(json.dumps(dados_json_validos, ensure_ascii=False), encoding="utf-8")
+    os.utime(arquivo, (1, 1))
+    monkeypatch.setenv("DATA_SOURCE", "cbf")
+    monkeypatch.setenv("DATA_AUTO_REFRESH_HOURS", "1")
+    monkeypatch.setenv("DATA_AUTO_REFRESH_COOLDOWN_MINUTES", "0")
+    chamadas = []
+
+    import atualizar_dados as atu
+
+    monkeypatch.setattr(atu, "atualizar", lambda _temporada=None, **_kwargs: chamadas.append(True))
+    monkeypatch.setitem(app_module.app.config, "TESTING", False)
+
+    for _ in range(2):
+        app_module._tentar_refresh_automatico(str(arquivo), arquivo.stat().st_mtime_ns)
+        for thread in list(app_module._refresh_threads):
+            thread.join(timeout=5)
+
+    assert len(chamadas) == 1
+
+
+def test_tabelas_mostram_somente_o_nome_do_clube(client):
+    html = client.get("/").get_data(as_text=True)
+    celulas = re.findall(r'class="(?:club-cell|scorer-club)".*?</a>', html, re.DOTALL)
+
+    assert celulas
+    assert not any("<small" in celula for celula in celulas)
+    assert "Athletico-PR" in html
+    assert "Athletico Paranaense" not in html

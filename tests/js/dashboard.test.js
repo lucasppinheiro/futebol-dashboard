@@ -4,7 +4,7 @@ const path = require('path');
 
 const dashboardJs = fs.readFileSync(path.resolve(__dirname, '../../static/js/dashboard.js'), 'utf-8');
 
-function criarDOM(url = 'http://localhost/?rodada=2', prazoVerificacao = Date.now() + 60_000) {
+function criarDOM(url = 'http://localhost/?rodada=2', prazoResultado = Date.now() + 60_000) {
     const dom = new JSDOM(
         `<!DOCTYPE html><html data-theme="light"><body>
             <nav><a class="edition-nav-link" href="#classificacao">Tabela</a><a class="edition-nav-link" href="#rodada">Rodada</a><a class="edition-nav-link" href="#desempenho">Desempenho</a></nav>
@@ -12,7 +12,7 @@ function criarDOM(url = 'http://localhost/?rodada=2', prazoVerificacao = Date.no
                 <strong id="standings-heading"></strong><span id="standings-source"></span>
                 <p id="classificacao-unavailable" hidden></p>
                 <span class="classification-update"></span>
-                <p id="verification-warning" hidden data-deadline="${prazoVerificacao}"></p>
+                <p id="late-results-warning" hidden data-deadline="${prazoResultado}"></p>
             </section>
             <section id="rodada" data-current-round="1" data-total-rounds="3">
                 <button id="round-prev"></button><button id="round-next"></button>
@@ -84,10 +84,18 @@ function criarDOM(url = 'http://localhost/?rodada=2', prazoVerificacao = Date.no
     return dom;
 }
 
-test('mostra o aviso quando o prazo de verificação vence após o build', () => {
+test('mostra o aviso quando o prazo do resultado vence após o build', () => {
     const dom = criarDOM(undefined, Date.now() - 1);
-    expect(dom.window.document.getElementById('verification-warning').hidden).toBe(false);
+    expect(dom.window.document.getElementById('late-results-warning').hidden).toBe(false);
     expect(dom.window.document.querySelector('.classification-update').classList.contains('is-stale')).toBe(true);
+    dom.window.close();
+});
+
+test('linha da classificação mostra somente o nome do clube', () => {
+    const dom = criarDOM();
+    const clube = { ...dom.window.dadosClassificacao[0], estado: 'RJ' };
+    const linha = dom.window.brasileiraoDashboard.criarLinhaClassificacao(clube);
+    expect(linha.querySelector('.club-cell').textContent).toBe('Flamengo');
     dom.window.close();
 });
 

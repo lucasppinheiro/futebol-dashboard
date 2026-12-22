@@ -91,7 +91,17 @@ def test_busca_classificacao_cbf_normaliza_tabela_oficial(monkeypatch):
     assert corinthians["pontos"] == 29
     assert corinthians["jogos"] == 21
     assert corinthians["aproveitamento"] == 46.0
-    assert [(time["time"], time["estado"]) for time in classificacao] == clubes
+    nomes_exibidos = {
+        "Athletico Paranaense": "Athletico-PR",
+        "Red Bull Bragantino": "Bragantino",
+        "Atlético Mineiro": "Atlético-MG",
+        "Coritiba SAF": "Coritiba",
+        "Santos FC": "Santos",
+        "Vasco da Gama Saf": "Vasco",
+    }
+    assert [(time["time"], time["estado"]) for time in classificacao] == [
+        (nomes_exibidos.get(nome, nome), uf) for nome, uf in clubes
+    ]
 
 
 def test_busca_artilharia_cbf_paginada(monkeypatch):
@@ -117,6 +127,31 @@ def test_busca_artilharia_cbf_paginada(monkeypatch):
     assert artilharia[0]["jogador"] == "Apelido 1"
     assert artilharia[0]["sigla"] == "FLA"
     assert artilharia[0]["time"] == "Flamengo"
+
+
+def test_corte_da_artilharia_cbf_nao_depende_da_ordem_dos_empatados(monkeypatch):
+    def atleta(nome, gols):
+        return {"gols": str(gols), "apelido": nome, "clube": {"nome": "Flamengo-RJ"}}
+
+    paginas = {
+        "1": [atleta("Zeca", 9), atleta("Vera", 5)],
+        "2": [atleta("Nina", 5), atleta("Caio", 5)],
+        "3": [atleta("Abel", 4), atleta("Beto", 4)],
+        "4": [atleta("Nunca lido", 1)],
+    }
+    consultadas = []
+
+    def fake_fetch_public(url):
+        pagina = url.rsplit("/", 1)[1]
+        consultadas.append(pagina)
+        return {"atletas": paginas[pagina], "meta": [{"pagina": pagina, "total": "4"}]}
+
+    monkeypatch.setattr(api_client, "_fetch_public", fake_fetch_public)
+
+    artilharia = api_client.buscar_artilharia_cbf("2026", limite=2)
+
+    assert [jogador["jogador"] for jogador in artilharia] == ["Zeca", "Caio"]
+    assert consultadas == ["1", "2", "3"]
 
 
 def test_busca_classificacao_prefere_tla_da_api(monkeypatch):

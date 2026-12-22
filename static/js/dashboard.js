@@ -213,7 +213,7 @@
         const image = criarImagem(clube);
         if (image) link.appendChild(image);
         const identity = criar('span');
-        identity.append(criar('strong', '', clube.time), criar('small', '', `${clube.sigla} · ${clube.estado}`));
+        identity.append(criar('strong', '', clube.time));
         link.appendChild(identity);
 
         const expand = criar('button', 'row-expand');
@@ -727,9 +727,9 @@
     function init() {
         if (document.documentElement.dataset.dashboardReady === 'true') return;
         document.documentElement.dataset.dashboardReady = 'true';
-        const verificationWarning = document.getElementById('verification-warning');
-        if (verificationWarning && Date.now() >= Number(verificationWarning.dataset.deadline)) {
-            verificationWarning.hidden = false;
+        const lateResultsWarning = document.getElementById('late-results-warning');
+        if (lateResultsWarning && Date.now() >= Number(lateResultsWarning.dataset.deadline)) {
+            lateResultsWarning.hidden = false;
             document.querySelector('.classification-update')?.classList.add('is-stale');
         }
         const storage = safeStorage();

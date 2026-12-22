@@ -32,6 +32,7 @@ from api_client import (
 from dados_schema import validar_dados_dashboard
 from env_config import carregar_env_local
 from gerar_dados import montar_info
+from normalizacao import ordenar_artilharia
 from temporada import temporada_brasileirao_atual
 
 logger = logging.getLogger(__name__)
@@ -105,27 +106,20 @@ def _buscar_dados(temporada: str) -> tuple[list[dict], list[dict], str, str]:
         )
 
 
-def _timestamp_atualizacao(dados_base: dict, destino: str | Path | None = None) -> str:
-    caminho_destino = Path(destino or OUTPUT_FILE)
-    existentes: dict | None = None
-    try:
-        with caminho_destino.open(encoding="utf-8") as arquivo:
-            carregados = json.load(arquivo)
-            if isinstance(carregados, dict):
-                existentes = carregados
-    except (OSError, json.JSONDecodeError):
-        existentes = None
-
-    info_existente = dict(existentes.get("info") or {}) if existentes is not None else {}
+def _conteudo_inalterado(existentes: dict, dados_base: dict) -> bool:
+    """Compara somente o que o campeonato publica, sem horarios nem sinais de consulta."""
+    if not existentes:
+        return False
+    info_existente = dict(existentes.get("info") or {})
     info_nova = dict(dados_base["info"])
     info_existente.pop("rodada_confirmada", None)
     info_nova.pop("rodada_confirmada", None)
-    historico_existente = existentes.get("classificacao_por_rodada", {}) if existentes is not None else {}
-    if existentes is not None and not historico_existente:
+    historico_existente = existentes.get("classificacao_por_rodada", {})
+    if not historico_existente:
         rodada_existente = info_existente.get("rodada_atual")
         if isinstance(rodada_existente, int) and rodada_existente > 0:
             historico_existente = {str(rodada_existente): existentes.get("classificacao")}
-    dados_inalterados = existentes is not None and (
+    return (
         existentes.get("classificacao") == dados_base["classificacao"]
         and historico_existente == dados_base.get("classificacao_por_rodada", {})
         and existentes.get("artilharia") == dados_base["artilharia"]
@@ -133,7 +127,20 @@ def _timestamp_atualizacao(dados_base: dict, destino: str | Path | None = None) 
         and info_existente == info_nova
     )
 
-    if dados_inalterados:
+
+def _limpa_sinal_salvo(existentes: dict, dados: dict) -> bool:
+    """Indica se a nova consulta retira um aviso de atraso que esta gravado no arquivo."""
+    return any(
+        existentes.get(sinal) is True and dados[sinal] is False
+        for sinal in ("dados_desatualizados", "agenda_desatualizada", "historico_desatualizado")
+    )
+
+
+def _timestamp_atualizacao(dados_base: dict, destino: str | Path | None = None) -> str:
+    caminho_destino = Path(destino or OUTPUT_FILE)
+    existentes = _snapshot_salvo(caminho_destino)
+
+    if _conteudo_inalterado(existentes, dados_base):
         valor_salvo = existentes.get("dados_atualizados_em")
         if isinstance(valor_salvo, str) and valor_salvo:
             return valor_salvo
@@ -203,13 +210,21 @@ def _enriquecer_agenda(
         if any(status == "encerrada" and recebidas[jogo] != status for jogo, status in salvas.items()):
             raise ValueError("Agenda remove resultados de confrontos encerrados")
 
+    def preservar_ids(partidas: list[dict]) -> list[dict]:
+        """Mantem o id de cada confronto quando a agenda alterna de fonte."""
+        ids = {(partida["mandante"], partida["visitante"]): partida["id"] for partida in partidas_salvas}
+        return [
+            {**partida, "id": ids.get((partida["mandante"], partida["visitante"]), partida["id"])}
+            for partida in partidas
+        ]
+
     def tentar_ge() -> tuple[list[dict], int | None, str | None, bool, str | None]:
         try:
             partidas_ge = buscar_partidas_ge(temporada)
             validar_cobertura(partidas_ge)
             rodadas_encerradas = [partida["rodada"] for partida in partidas_ge if partida["status"] == "encerrada"]
             rodada_ge = max(rodadas_encerradas, default=None)
-            return partidas_ge, rodada_ge, datetime.now(timezone.utc).isoformat(), False, "ge"
+            return preservar_ids(partidas_ge), rodada_ge, datetime.now(timezone.utc).isoformat(), False, "ge"
         except Exception as exc:
             logger.warning("Falha ao atualizar agenda pelo ge: %s", exc)
             return partidas_salvas, None, agenda_atualizada_em, True, None
@@ -230,7 +245,13 @@ def _enriquecer_agenda(
     except Exception as exc:
         logger.warning("Falha ao consultar currentMatchday no football-data.org: %s", exc)
 
-    return partidas, rodada_football_data, datetime.now(timezone.utc).isoformat(), False, "football-data.org"
+    return (
+        preservar_ids(partidas),
+        rodada_football_data,
+        datetime.now(timezone.utc).isoformat(),
+        False,
+        "football-data.org",
+    )
 
 
 def _limite_historico_por_atualizacao() -> int:
@@ -297,12 +318,13 @@ def _enriquecer_historico(
 
 
 def atualizar(temporada: str | None = None, *, destino: str | Path | None = None) -> None:
-    temporada = temporada or temporada_brasileirao_atual()
     caminho_destino = Path(destino or OUTPUT_FILE)
+    snapshot = _snapshot_salvo(caminho_destino)
+    temporada_snapshot = (snapshot.get("info") or {}).get("temporada")
+    # A virada do ano nao encerra a edicao: a temporada em curso e a do arquivo.
+    temporada = str(temporada or temporada_snapshot or temporada_brasileirao_atual())
     logger.info("Buscando dados da temporada %s...", temporada)
 
-    snapshot = _snapshot_salvo(caminho_destino)
-    temporada_snapshot = (snapshot.get("info") or {}).get("temporada") if isinstance(snapshot, dict) else None
     trocando_temporada = temporada_snapshot is not None and str(temporada_snapshot) != str(temporada)
     if trocando_temporada:
         logger.info("Descartando cache da temporada %s ao iniciar %s.", temporada_snapshot, temporada)
@@ -324,6 +346,7 @@ def atualizar(temporada: str | None = None, *, destino: str | Path | None = None
 
     if not artilharia:
         raise ValueError("API retornou artilharia vazia. Mantendo dados locais.")
+    ordenar_artilharia(artilharia)
 
     rodada_cbf = _buscar_rodada_cbf(temporada, "CBF")
     siglas_validas = {str(time["sigla"]).upper() for time in classificacao}
@@ -385,6 +408,10 @@ def atualizar(temporada: str | None = None, *, destino: str | Path | None = None
         logger.info("Mantendo dados locais existentes.")
         raise
 
+    if _conteudo_inalterado(snapshot, dados_base) and not _limpa_sinal_salvo(snapshot, dados):
+        logger.info("Fontes consultadas; nada mudou desde %s.", snapshot.get("dados_atualizados_em"))
+        return
+
     _escrever_json_atomico(caminho_destino, dados)
 
     logger.info("Dados atualizados em: %s", caminho_destino)
@@ -394,7 +421,7 @@ def atualizar(temporada: str | None = None, *, destino: str | Path | None = None
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Atualizar dados do Brasileirao")
-    parser.add_argument("--temporada", default=None, help="Temporada (ex: 2026). Padrao: ano atual.")
+    parser.add_argument("--temporada", default=None, help="Temporada (ex: 2026). Padrao: a do arquivo de dados.")
     args = parser.parse_args()
     try:
         atualizar(args.temporada)

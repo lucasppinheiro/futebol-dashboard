@@ -325,7 +325,7 @@ def test_atualizar_preserva_agenda_anterior_quando_enriquecimento_falha(monkeypa
     }
     existentes = {
         "classificacao": classificacao,
-        "artilharia": artilharia,
+        "artilharia": [{**artilharia[0], "jogador": "Artilheiro anterior"}],
         "partidas": [partida_anterior],
         "agenda_atualizada_em": "2026-09-10T10:00:00+00:00",
         "fontes": {"classificacao": "CBF", "artilharia": "CBF", "partidas": "football-data.org"},
@@ -631,6 +631,145 @@ def test_enriquecimento_tenta_ge_quando_football_data_regride(monkeypatch):
         "2026", {"partidas": [jogo]}, {"PAL", "FLA"}
     )
 
-    assert partidas == agenda_ge
+    assert partidas == [{**agenda_ge[0], "id": jogo["id"]}]
     assert not desatualizada
     assert fonte == "ge"
+
+
+def _clube(posicao, nome, sigla, vitorias, derrotas, gols_pro, gols_contra):
+    jogos = vitorias + derrotas
+    return {
+        "posicao": posicao,
+        "time": nome,
+        "sigla": sigla,
+        "estado": "SP",
+        "cor": "#006437",
+        "escudo": "",
+        "jogos": jogos,
+        "vitorias": vitorias,
+        "empates": 0,
+        "derrotas": derrotas,
+        "gols_pro": gols_pro,
+        "gols_contra": gols_contra,
+        "saldo": gols_pro - gols_contra,
+        "pontos": vitorias * 3,
+        "aproveitamento": round(vitorias / jogos * 100, 1),
+    }
+
+
+def _goleador(nome, gols=1):
+    return {"jogador": nome, "time": "Palmeiras", "sigla": "PAL", "posicao": "Atacante", "gols": gols}
+
+
+@pytest.fixture
+def fontes(monkeypatch, tmp_path):
+    """Fontes controladas: cada teste altera somente o que lhe interessa."""
+    estado = {
+        "classificacao": [_clube(1, "Palmeiras", "PAL", 1, 0, 2, 0), _clube(2, "Flamengo", "FLA", 0, 1, 0, 2)],
+        "artilharia": [_goleador("Ana"), _goleador("Bia")],
+        "partidas": [
+            {
+                "id": 77,
+                "rodada": 1,
+                "inicio_em": "2026-04-25T20:00:00Z",
+                "status": "encerrada",
+                "mandante": "PAL",
+                "visitante": "FLA",
+                "placar": {"mandante": 2, "visitante": 0},
+            }
+        ],
+        "temporadas": [],
+        "destino": tmp_path / "brasileirao.json",
+    }
+
+    def responder(chave):
+        def buscar(temporada):
+            estado["temporadas"].append(temporada)
+            valor = estado[chave]
+            if isinstance(valor, Exception):
+                raise valor
+            return json.loads(json.dumps(valor))
+
+        return buscar
+
+    monkeypatch.setattr(atualizar_dados, "buscar_classificacao_cbf", responder("classificacao"))
+    monkeypatch.setattr(atualizar_dados, "buscar_artilharia_cbf", responder("artilharia"))
+    monkeypatch.setattr(atualizar_dados, "buscar_partidas_ge", responder("partidas"))
+    return estado
+
+
+def test_dados_iguais_nao_alteram_nenhum_byte_do_arquivo(fontes):
+    destino = fontes["destino"]
+    atualizar_dados.atualizar("2026", destino=destino)
+    anterior = destino.read_bytes()
+
+    atualizar_dados.atualizar("2026", destino=destino)
+
+    assert destino.read_bytes() == anterior
+
+
+def test_ordem_dos_artilheiros_empatados_nao_conta_como_mudanca(fontes):
+    destino = fontes["destino"]
+    atualizar_dados.atualizar("2026", destino=destino)
+    anterior = destino.read_bytes()
+
+    fontes["artilharia"].reverse()
+    atualizar_dados.atualizar("2026", destino=destino)
+
+    assert destino.read_bytes() == anterior
+    assert json.loads(anterior)["info"]["artilheiro"] == "Ana"
+
+
+def test_agenda_fora_do_ar_com_dados_iguais_nao_altera_o_arquivo(fontes):
+    destino = fontes["destino"]
+    atualizar_dados.atualizar("2026", destino=destino)
+    anterior = destino.read_bytes()
+
+    fontes["partidas"] = ConnectionError("ge fora")
+    atualizar_dados.atualizar("2026", destino=destino)
+
+    assert destino.read_bytes() == anterior
+
+
+def test_agenda_recuperada_limpa_o_sinal_salvo(fontes):
+    destino = fontes["destino"]
+    atualizar_dados.atualizar("2026", destino=destino)
+    salvo = json.loads(destino.read_text(encoding="utf-8"))
+    salvo["agenda_desatualizada"] = True
+    destino.write_text(json.dumps(salvo), encoding="utf-8")
+
+    atualizar_dados.atualizar("2026", destino=destino)
+
+    assert json.loads(destino.read_text(encoding="utf-8"))["agenda_desatualizada"] is False
+
+
+def test_mudanca_real_regrava_o_arquivo(fontes):
+    destino = fontes["destino"]
+    atualizar_dados.atualizar("2026", destino=destino)
+    anterior = json.loads(destino.read_text(encoding="utf-8"))
+
+    fontes["artilharia"][1]["gols"] = 2
+    atualizar_dados.atualizar("2026", destino=destino)
+
+    dados = json.loads(destino.read_text(encoding="utf-8"))
+    assert dados["info"]["artilheiro"] == "Bia"
+    assert dados["dados_atualizados_em"] > anterior["dados_atualizados_em"]
+
+
+def test_sem_temporada_informada_continua_a_do_arquivo_apos_a_virada_do_ano(fontes, monkeypatch):
+    destino = fontes["destino"]
+    atualizar_dados.atualizar("2026", destino=destino)
+    fontes["temporadas"].clear()
+    monkeypatch.setattr(atualizar_dados, "temporada_brasileirao_atual", lambda: "2027")
+
+    atualizar_dados.atualizar(destino=destino)
+
+    assert set(fontes["temporadas"]) == {"2026"}
+
+
+def test_sem_arquivo_usa_a_temporada_do_calendario(fontes, monkeypatch):
+    monkeypatch.setattr(atualizar_dados, "temporada_brasileirao_atual", lambda: "2027")
+
+    atualizar_dados.atualizar(destino=fontes["destino"])
+
+    assert set(fontes["temporadas"]) == {"2027"}

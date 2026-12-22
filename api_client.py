@@ -18,7 +18,7 @@ from typing import Any
 from club_assets import escudo_do_time
 from club_identity import nome_popular_cbf, uf_cbf
 from env_config import carregar_env_local
-from normalizacao import normalizar_posicao_jogador
+from normalizacao import normalizar_posicao_jogador, ordenar_artilharia
 from temporada import temporada_brasileirao_atual
 
 carregar_env_local()
@@ -560,7 +560,9 @@ def buscar_artilharia_cbf(temporada: str | None = None, limite: int = 20) -> lis
     artilheiros: list[dict[str, Any]] = []
     pagina = 1
 
-    while len(artilheiros) < limite:
+    # Le tambem as paginas que ainda podem empatar com o ultimo colocado do corte:
+    # a CBF muda a ordem dos empatados entre consultas.
+    while len(artilheiros) < limite or artilheiros[-1]["gols"] == artilheiros[limite - 1]["gols"]:
         data = _fetch_public(CBF_SCORERS_URL.format(temporada=temporada, pagina=pagina))
         if not isinstance(data, dict):
             raise ValueError("CBF retornou payload de artilharia invalido")
@@ -577,6 +579,7 @@ def buscar_artilharia_cbf(temporada: str | None = None, limite: int = 20) -> lis
             break
         pagina += 1
 
+    ordenar_artilharia(artilheiros)
     return artilheiros[:limite]
 
 

@@ -13,6 +13,7 @@ from werkzeug.exceptions import HTTPException
 
 from dados_schema import DadosInvalidosError, validar_dados_dashboard
 from env_config import carregar_env_local
+from janela_jogos import prazo_resultado_pendente
 from normalizacao import normalizar_dados_dashboard
 from temporada import temporada_brasileirao_atual
 
@@ -98,6 +99,7 @@ _ultimo_refresh_automatico: float = 0.0
 _refresh_estado_lock = threading.Lock()
 _refresh_em_andamento = False
 _refresh_threads: set[threading.Thread] = set()
+_consultas_concluidas: dict[str, float] = {}
 
 
 def limpar_cache() -> None:
@@ -224,6 +226,7 @@ def _executar_refresh(destino: str, temporada: str) -> None:
     from atualizar_dados import atualizar
 
     atualizar(temporada, destino=destino)
+    _consultas_concluidas[destino] = time.time()
     limpar_cache()
 
 
@@ -271,6 +274,10 @@ def _tentar_refresh_automatico(
             if dados is not None
             else _dados_estao_desatualizados(mtime)
         )
+        # Uma consulta sem novidade nao regrava o arquivo; o intervalo conta da consulta.
+        consultado_em = _consultas_concluidas.get(destino)
+        if consultado_em is not None and not _dados_estao_desatualizados(consultado_em):
+            refresh_necessario = False
         if not refresh_necessario:
             return
         logger.info("Dados locais estao desatualizados. Agendando refresh automatico.")
@@ -354,38 +361,36 @@ def _is_api_request() -> bool:
     return request.path.startswith("/api/")
 
 
-def formatar_atualizacao_dados(dados: dict[str, Any] | None = None) -> str:
-    atualizado_em: datetime | None = None
+def _instante_atualizacao(dados: dict[str, Any] | None) -> datetime | None:
     valor_salvo = dados.get("dados_atualizados_em") if dados else None
+    if not isinstance(valor_salvo, str):
+        return None
+    try:
+        instante = datetime.fromisoformat(valor_salvo.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return instante if instante.tzinfo is not None else instante.replace(tzinfo=timezone.utc)
 
-    if isinstance(valor_salvo, str):
-        try:
-            atualizado_em = datetime.fromisoformat(valor_salvo.replace("Z", "+00:00"))
-        except ValueError:
-            atualizado_em = None
 
+def formatar_atualizacao_dados(dados: dict[str, Any] | None = None) -> str:
+    atualizado_em = _instante_atualizacao(dados)
     if atualizado_em is None:
         try:
             atualizado_em = datetime.fromtimestamp(os.path.getmtime(DATA_PATH), tz=timezone.utc)
         except OSError:
             return "data indisponível"
 
-    if atualizado_em.tzinfo is None:
-        atualizado_em = atualizado_em.replace(tzinfo=timezone.utc)
-
     horario_brasilia = timezone(timedelta(hours=-3))
     return atualizado_em.astimezone(horario_brasilia).strftime("%d/%m/%Y")
 
 
 def status_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
-    verificacao = _timestamp_frescor_dados(dados)
-    horario_brasilia = timezone(timedelta(hours=-3))
-    verificado_em = datetime.fromtimestamp(verificacao, tz=horario_brasilia) if verificacao is not None else None
-    limite_verificacao = verificacao + 6 * 3600 if verificacao is not None else None
+    atualizado_em = _instante_atualizacao(dados)
+    prazo = prazo_resultado_pendente(dados)
     return {
-        "verificado_em": verificado_em,
-        "limite_verificacao_ms": round(limite_verificacao * 1000) if limite_verificacao is not None else None,
-        "verificacao_em_atraso": limite_verificacao is not None and time.time() >= limite_verificacao,
+        "atualizado_em": atualizado_em.astimezone(timezone(timedelta(hours=-3))) if atualizado_em else None,
+        "prazo_resultado_ms": round(prazo.timestamp() * 1000) if prazo else None,
+        "resultado_atrasado": prazo is not None and time.time() >= prazo.timestamp(),
         "desatualizados": dados_dashboard_desatualizados(dados),
         "refresh_necessario": dados_dashboard_refresh_necessario(dados),
         "fonte": dados.get("fonte") or "Fonte não informada",

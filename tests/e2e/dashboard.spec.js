@@ -69,6 +69,24 @@ for (const viewport of viewports) {
                 }
             }
 
+            const nomesCortados = await page.evaluate(() => {
+                const seletores = '.club-cell strong, .match-team span, .scorer-club span';
+                const nomes = ['Novorizontino', 'Internacional', 'Chapecoense', 'Athletico-PR', 'Vila Nova'];
+                return Array.from(document.querySelectorAll(seletores)).flatMap((elemento, indice) => {
+                    const original = elemento.textContent;
+                    const cortados = [original, nomes[indice % nomes.length]].filter((nome) => {
+                        elemento.textContent = nome;
+                        return (
+                            elemento.scrollWidth > elemento.clientWidth + 1 ||
+                            elemento.scrollHeight > elemento.clientHeight + 1
+                        );
+                    });
+                    elemento.textContent = original;
+                    return cortados;
+                });
+            });
+            expect(nomesCortados).toEqual([]);
+
             const sections = page.locator('.edition-section');
             for (let index = 0; index < (await sections.count()); index += 1) {
                 await sections.nth(index).scrollIntoViewIfNeeded();
