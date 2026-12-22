@@ -4,13 +4,15 @@ import urllib.error
 import pytest
 
 import api_client
+from clubes import CLUBES, ClubeDesconhecidoError
 from temporada import temporada_brasileirao_atual
+from tests.fabrica import CLUBES_2026
 
 
 def test_extrair_classificacao_ge_combina_clubes_e_estatisticas():
     linhas = ",".join(
         "{"
-        f'"ordem":{posicao},"nome_popular":"Time {posicao}","sigla":"T{posicao:02}",'
+        f'"ordem":{posicao},"nome_popular":"{CLUBES[CLUBES_2026[posicao - 1]].nome}","sigla":"T{posicao:02}",'
         f'"pontos":{60 - posicao},"jogos":27,"vitorias":10,"empates":5,"derrotas":12,'
         f'"gols_pro":{40 - posicao},"gols_contra":20,"saldo_gols":{20 - posicao}'
         "}"
@@ -20,7 +22,8 @@ def test_extrair_classificacao_ge_combina_clubes_e_estatisticas():
 
     classificacao = api_client.extrair_classificacao_ge(html)
 
-    assert classificacao[0]["time"] == "Time 1"
+    assert classificacao[0]["time"] == "Flamengo"
+    assert classificacao[0]["sigla"] == "FLA"
     assert classificacao[0]["pontos"] == 59
     assert classificacao[0]["jogos"] == 27
     assert classificacao[0]["saldo"] == 19
@@ -154,7 +157,7 @@ def test_corte_da_artilharia_cbf_nao_depende_da_ordem_dos_empatados(monkeypatch)
     assert consultadas == ["1", "2", "3"]
 
 
-def test_busca_classificacao_prefere_tla_da_api(monkeypatch):
+def test_busca_classificacao_identifica_o_clube_pelo_nome_e_nao_pela_tla(monkeypatch):
     standings_payload = {
         "season": {"startDate": "2026-01-01"},
         "standings": [
@@ -164,8 +167,8 @@ def test_busca_classificacao_prefere_tla_da_api(monkeypatch):
                         "position": 1,
                         "team": {
                             "id": 1,
-                            "name": "Nome Variavel FC",
-                            "tla": "PAL",
+                            "name": "SE Palmeiras",
+                            "tla": "XXX",
                             "crest": "https://example.com/pal.png",
                         },
                         "playedGames": 1,
@@ -283,12 +286,12 @@ def test_busca_artilharia_normaliza_posicao_e_preserva_nao_informado(monkeypatch
         "scorers": [
             {
                 "player": {"name": "Jogador A", "position": "Attacker"},
-                "team": {"name": "Nome Variavel FC", "tla": "PAL"},
+                "team": {"name": "SE Palmeiras", "tla": "PAL"},
                 "goals": 5,
             },
             {
                 "player": {"name": "Jogador B"},
-                "team": {"name": "Nome Variavel FC", "tla": "PAL"},
+                "team": {"name": "SE Palmeiras", "tla": "PAL"},
                 "goals": 3,
             },
         ],
@@ -315,7 +318,7 @@ def test_busca_classificacao_usa_temporada_atual_por_padrao(monkeypatch):
                         "table": [
                             {
                                 "position": 1,
-                                "team": {"id": 1, "name": "Nome Variavel FC", "tla": "PAL", "crest": ""},
+                                "team": {"id": 1, "name": "SE Palmeiras", "tla": "PAL", "crest": ""},
                                 "playedGames": 1,
                                 "won": 1,
                                 "draw": 0,
@@ -487,33 +490,6 @@ def test_fetch_repete_erro_transitorio_antes_de_retornar(monkeypatch):
     assert tentativas == 3
 
 
-def test_classificacao_dos_jogos_rejeita_placar_ausente():
-    standings = [
-        {
-            "position": 1,
-            "team": {"id": 1, "name": "Palmeiras", "tla": "PAL", "crest": ""},
-            "playedGames": 0,
-            "won": 0,
-            "draw": 0,
-            "lost": 0,
-            "goalsFor": 0,
-            "goalsAgainst": 0,
-            "points": 0,
-        }
-    ]
-    partidas = [
-        {
-            "status": "FINISHED",
-            "homeTeam": {"id": 1, "name": "Palmeiras", "tla": "PAL", "crest": ""},
-            "awayTeam": {"id": 2, "name": "Santos", "tla": "SAN", "crest": ""},
-            "score": {"fullTime": {"home": None, "away": 1}},
-        }
-    ]
-
-    with pytest.raises(ValueError, match="placar"):
-        api_client._classificacao_dos_jogos(standings, partidas)
-
-
 @pytest.mark.parametrize(
     ("status_externo", "status_esperado"),
     [
@@ -679,48 +655,6 @@ def test_buscar_rodada_atual_football_data(monkeypatch):
     assert api_client.buscar_rodada_atual_football_data("2026") == 27
 
 
-def test_buscar_classificacao_por_rodada_inclui_matchday_e_normaliza(monkeypatch):
-    chamadas = []
-
-    def fake_fetch(url):
-        chamadas.append(url)
-        return {
-            "season": {"startDate": "2026-01-01"},
-            "standings": [
-                {
-                    "type": "TOTAL",
-                    "table": [
-                        {
-                            "position": 1,
-                            "team": {"id": 1, "name": "Palmeiras", "tla": "PAL", "crest": ""},
-                            "playedGames": 10,
-                            "won": 7,
-                            "draw": 2,
-                            "lost": 1,
-                            "goalsFor": 20,
-                            "goalsAgainst": 8,
-                            "points": 23,
-                        }
-                    ],
-                }
-            ],
-        }
-
-    monkeypatch.setattr(api_client, "_fetch", fake_fetch)
-
-    classificacao = api_client.buscar_classificacao_por_rodada("2026", 10)
-
-    assert chamadas == ["https://api.football-data.org/v4/competitions/BSA/standings?season=2026&matchday=10"]
-    assert classificacao[0]["sigla"] == "PAL"
-    assert classificacao[0]["pontos"] == 23
-
-
-@pytest.mark.parametrize("rodada", [0, 39, True, "10"])
-def test_buscar_classificacao_por_rodada_rejeita_rodada_invalida(rodada):
-    with pytest.raises(ValueError, match="rodada"):
-        api_client.buscar_classificacao_por_rodada("2026", rodada)
-
-
 @pytest.mark.parametrize("buscar", [api_client.buscar_classificacao_ge, api_client.buscar_partidas_ge])
 def test_ge_rejeita_temporada_divergente_ou_desconhecida(monkeypatch, buscar):
     for fase, edicao in (("fase-2025", '{"data_inicio":"2025-01-01"}'), ("fase-sem-data", "{}")):
@@ -761,3 +695,62 @@ def test_football_data_rejeita_resposta_de_outra_temporada(monkeypatch, buscar, 
 
     with pytest.raises(ValueError, match="temporada"):
         buscar("2026")
+
+
+def _jogo_ge(**campos):
+    return {
+        "id": 361000,
+        "data_realizacao": "2027-01-27T12:00",
+        "hora_realizacao": None,
+        "equipes": {
+            "mandante": {"nome_popular": "Novorizontino"},
+            "visitante": {"nome_popular": "Grêmio"},
+        },
+        **campos,
+    }
+
+
+def test_partida_ge_sem_hora_confirmada_e_marcada_como_data_base():
+    partida = api_client.normalizar_partida_ge(_jogo_ge(), 1)
+
+    assert partida["horario_definido"] is False
+    assert (partida["mandante"], partida["visitante"]) == ("NOV", "GRE")
+
+
+def test_partida_ge_com_hora_confirmada_nao_leva_marcador():
+    partida = api_client.normalizar_partida_ge(_jogo_ge(data_realizacao="2027-01-27T21:30", hora_realizacao="21:30"), 1)
+
+    assert "horario_definido" not in partida
+    assert partida["inicio_em"] == "2027-01-28T00:30:00Z"
+
+
+def test_partida_com_clube_fora_do_cadastro_e_recusada():
+    jogo = _jogo_ge(equipes={"mandante": {"nome_popular": "Botafogo-SP"}, "visitante": {"nome_popular": "Grêmio"}})
+
+    with pytest.raises(ClubeDesconhecidoError, match="Botafogo-SP"):
+        api_client.normalizar_partida_ge(jogo, 1)
+
+
+def test_football_data_sem_hora_mantem_o_dia_em_brasilia():
+    partida = api_client.normalizar_partida_football_data(
+        {
+            "id": 1,
+            "matchday": 1,
+            "utcDate": "2027-01-27T00:00:00Z",
+            "status": "SCHEDULED",
+            "homeTeam": {"name": "Fluminense FC"},
+            "awayTeam": {"name": "Mirassol FC"},
+            "score": {},
+        }
+    )
+
+    assert partida["horario_definido"] is False
+    assert partida["inicio_em"] == "2027-01-27T15:00:00Z"
+
+
+def test_classificacao_sem_jogos_e_alfabetica_sem_separar_acentos():
+    tabela = api_client.classificacao_sem_jogos({"VIT", "SAO", "CAM", "CAP", "SAN"})
+
+    assert [clube["time"] for clube in tabela] == ["Athletico-PR", "Atlético-MG", "Santos", "São Paulo", "Vitória"]
+    assert [clube["posicao"] for clube in tabela] == [1, 2, 3, 4, 5]
+    assert all(clube["pontos"] == clube["jogos"] == 0 for clube in tabela)

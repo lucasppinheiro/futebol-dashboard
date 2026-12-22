@@ -20,7 +20,7 @@ def montar_info(
     rodada_atual: int | None = None,
     rodada_confirmada: bool | None = None,
 ) -> dict[str, Any]:
-    """Monta o bloco info do dashboard a partir de classificacao e artilharia."""
+    """Monta o bloco info do dashboard; antes da estreia nao ha lider nem artilheiro."""
     jogos = [time["jogos"] for time in classificacao]
     jogos_minimos = min(jogos)
     jogos_maximos = max(jogos)
@@ -30,20 +30,22 @@ def montar_info(
     campeonato_finalizado = jogos_minimos == jogos_maximos == rodadas_total
     if campeonato_finalizado:
         rodada_atual = rodadas_total
+    lider = classificacao[0] if jogos_maximos else None
+    artilheiro = artilharia[0] if artilharia else None
     return {
         "campeonato": "Brasileirao Serie A",
         "temporada": temporada,
         "rodadas_total": rodadas_total,
-        "rodada_atual": rodada_atual,
+        "rodada_atual": max(1, rodada_atual),
         "rodada_confirmada": rodada_confirmada,
         "jogos_minimos": jogos_minimos,
         "jogos_maximos": jogos_maximos,
         "times_total": len(classificacao),
         "campeonato_finalizado": campeonato_finalizado,
-        "lider": classificacao[0]["time"],
-        "lider_pontos": classificacao[0]["pontos"],
-        "artilheiro": artilharia[0]["jogador"],
-        "artilheiro_gols": artilharia[0]["gols"],
+        "lider": lider["time"] if lider else None,
+        "lider_pontos": lider["pontos"] if lider else 0,
+        "artilheiro": artilheiro["jogador"] if artilheiro else None,
+        "artilheiro_gols": artilheiro["gols"] if artilheiro else 0,
     }
 
 

@@ -4,7 +4,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/lucasppinheiro/futebol-dashboard/ci.yml?label=CI)](https://github.com/lucasppinheiro/futebol-dashboard/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/demo-Vercel-000000)](https://futebol-dashboard.vercel.app/)
 
-Dashboard do Campeonato Brasileiro Série A com classificação atual, rodadas, artilharia, gráficos, comparador de clubes e páginas individuais por time. O projeto combina dados oficiais da CBF, geração estática e uma interface esportiva minimalista.
+Jogos, tabela, artilharia, comparador e páginas por clube do Campeonato Brasileiro Série A. A temporada ativa fica na página inicial e as encerradas continuam completas no próprio ano, como em [`/2026/`](https://futebol-dashboard.vercel.app/2026/). O projeto combina dados oficiais da CBF, geração estática e uma interface feita para acompanhar o campeonato rodada a rodada.
 
 **[Abrir demonstração](https://futebol-dashboard.vercel.app/)**
 
@@ -17,35 +17,54 @@ Dashboard do Campeonato Brasileiro Série A com classificação atual, rodadas, 
 
 ## Funcionalidades
 
-- Página contínua em tema claro com navegação por Tabela, Rodada, Artilharia, Gráficos e Comparador.
-- Classificação atual identifica sua fonte real; o ge só substitui a CBF quando publica mais partidas concluídas. A rodada selecionada altera somente as partidas e permanece compartilhável pela URL.
-- Navegação entre as 38 rodadas, com atalho para a rodada atual e filtro “Meus clubes” baseado nos favoritos da tabela.
-- Tabela de classificação com filtros por zona, busca, favoritos, ordenação e expansão mobile da campanha.
-- Top 20 da artilharia e quatro leituras de desempenho: ataque × defesa, casa × fora, forma recente e gols por rodada.
-- Comparador de clubes com escudos, métricas lado a lado e seleção preservada na URL.
-- Páginas por clube com próximo jogo, últimos cinco placares, média da liga e atalho para o comparador com o clube já selecionado.
-- Vinte escudos oficiais preservados localmente, com versões transparentes e visualmente equilibradas.
-- Endpoints JSON em `dist/api/` para classificação atual, classificações históricas, artilharia, partidas e saúde dos dados.
+- Régua das 38 rodadas: cada barra mostra os gols da rodada e abre os jogos dela. Funciona com mouse, toque e teclado, e a escolha fica na URL.
+- Três momentos do campeonato: contagem regressiva e calendário antes da estreia, líder e tabela durante, campeão e rebaixados no fim. Enquanto a CBF divulga só a data-base, o site avisa que dias e horários ainda serão confirmados.
+- Seletor de temporadas: 2027 ativa e 2026 completa, com páginas de clube e API próprias.
+- Tabela com zonas de classificação, ordenação, últimos cinco jogos e destaque para melhor ataque e melhor defesa.
+- "Meus clubes": os clubes seguidos ficam destacados na tabela e filtram os jogos.
+- Artilharia, mapa de ataque e defesa, melhores campanhas em casa e fora e comparador com seleção preservada na URL.
+- Páginas por clube com próximo e último jogo, campanha em casa e fora, posição a cada rodada e calendário completo.
+- Endpoints JSON em `dist/api/` e `dist/<ano>/api/` para classificação, classificações por rodada, artilharia e partidas, além de `dist/api/health.json`.
 
 ## Arquitetura
 
 ```text
 CBF oficial -------- classificação principal + artilharia + rodada
 ge ----------------- validação de frescor + contingência das partidas
-football-data.org -- partidas + histórico por rodada
+football-data.org -- calendário e placares das partidas (com token)
               \       /
              atualizar_dados.py
     |
 validacao + escrita atomica
     |
-data/brasileirao.json
+data/brasileirao.json (temporada ativa)
+data/arquivo/<ano>.json (temporadas encerradas)
+    |
+historico.py (classificação após cada rodada, calculada dos jogos)
+    |
+painel.py + templates
     |
 build_static.py
     |
 dist/ -> Vercel
 ```
 
-O GitHub Actions roda a cada hora, busca os dados pela CBF, compara o frescor da classificação com o ge, valida o JSON, executa os testes e só então commita o dataset. A integração Git da Vercel publica `main` automaticamente quando há novo commit.
+O GitHub Actions só roda durante o campeonato: uma verificação por dia e tentativas a cada 30 minutos nos horários de jogo. Um job inicial (`janela_jogos.py`) encerra a execução em segundos quando nenhuma partida está na janela, que vai de 10 minutos antes a 8 horas depois do início. A verificação diária vale da estreia até dois dias depois do último jogo.
+
+De 9 de dezembro a 24 de janeiro não há nenhum agendamento. Nesse período, use **Actions > Refresh Competition Data > Run workflow** para atualizar sob demanda. Os limites ficam em `.github/workflows/refresh-data.yml` e devem ser conferidos quando a CBF publicar um novo calendário.
+
+Quando há o que buscar, o workflow consulta a CBF, compara o frescor da classificação com o ge e valida o JSON. O arquivo só é regravado se classificação, partidas, artilharia ou rodada mudarem; sem mudança, não há testes, commit nem deploy. A integração Git da Vercel publica `main` automaticamente quando há novo commit.
+
+## Troca de temporada
+
+Com o campeonato encerrado, uma execução manual de `python atualizar_dados.py` (ou do workflow) procura o calendário do ano seguinte. A troca só acontece com os 380 jogos e os 20 clubes confirmados: a temporada encerrada vai para `data/arquivo/<ano>.json` e a nova assume `data/brasileirao.json`. Se algo falhar no caminho, os dois arquivos ficam como estavam. Execuções agendadas nunca trocam de temporada.
+
+Antes da troca, confira dois pontos no código:
+
+1. Clubes promovidos: cadastre nome, sigla, UF, cor e grafias em `clubes.py` e adicione o escudo (veja abaixo). Um clube fora do cadastro interrompe a atualização em vez de aparecer errado.
+2. Vagas: os campeões das copas mudam quantos clubes do Brasileirão vão à Libertadores e à Sul-Americana. Registre as faixas finais da temporada encerrada em `ZONAS_POR_TEMPORADA`, em `temporada.py`, e em `VAGAS_POR_COPA` quem se classificou por uma copa. Sem registro, valem as faixas do regulamento.
+
+Endereços de clubes que saíram da Série A, como `/time/BOT/`, levam à última campanha arquivada.
 
 ## Desenvolvimento local
 
@@ -80,13 +99,19 @@ npx playwright install chromium
 python app.py
 ```
 
-A aplicação estará em [http://127.0.0.1:5000](http://127.0.0.1:5000). Para buscar dados novos, execute `python atualizar_dados.py`. O calendário usa football-data.org quando `FOOTBALL_DATA_TOKEN` está configurado e recorre às rodadas públicas do ge quando o token não existe ou a API falha. Casa × fora, forma recente e gols por rodada são calculados somente a partir de partidas encerradas; a interface nunca inventa valores. O comando `python gerar_dados.py` gera apenas um fixture sintético para desenvolvimento e nunca deve ser usado como atualização oficial.
+A aplicação estará em [http://127.0.0.1:5000](http://127.0.0.1:5000). Para buscar dados novos, execute `python atualizar_dados.py`. O calendário usa football-data.org quando `FOOTBALL_DATA_TOKEN` está configurado e recorre às rodadas públicas do ge quando o token não existe ou a API falha. Casa e fora, últimos jogos e gols por rodada são calculados somente a partir de partidas encerradas; a interface nunca inventa valores. O comando `python gerar_dados.py` gera apenas um fixture sintético para desenvolvimento e nunca deve ser usado como atualização oficial.
 
 Durante o atendimento, as páginas e APIs leem e validam primeiro o snapshot local. Quando ele está desatualizado e a atualização automática está habilitada, a resposta usa esse snapshot e uma atualização daemon é iniciada em segundo plano; assim, a consulta não espera a fonte externa. Se o arquivo ainda não existir e a atualização automática estiver habilitada, a aplicação agenda a tentativa e responde `503` até que uma atualização consiga criá-lo. JSON ou schema inválidos continuam sendo reportados como erro explícito.
 
 O `POST /api/atualizar` permanece síncrono quando consegue reservar a atualização. Se já houver uma atualização automática ou manual em andamento, ele responde `409` com o código `ATUALIZACAO_EM_ANDAMENTO`. O cooldown começa ao reservar uma tentativa automática e também vale quando o worker não consegue iniciar. A coordenação e o cooldown valem somente para o processo atual, e o worker daemon pode ser encerrado junto com o servidor; a atualização periódica durável continua sendo responsabilidade do GitHub Actions.
 
 ## Qualidade e build
+
+Os testes usam temporadas sintéticas de `tests/fabrica.py`. Para ver o site em outro momento do campeonato, gere os dados e aponte `DATA_PATH` para eles:
+
+```bash
+python -m tests.fabrica .local/andamento andamento   # ou pre, encerrada
+```
 
 ```bash
 ruff check .
@@ -107,7 +132,7 @@ Para gerar exatamente o conteúdo servido pela Vercel:
 python build_static.py
 ```
 
-O resultado é escrito em `dist/`, incluindo páginas dos clubes, APIs JSON, `404.html`, `robots.txt` e `sitemap.xml`.
+O resultado é escrito em `dist/`, incluindo páginas dos clubes de cada temporada, APIs JSON, `404.html`, `robots.txt` e `sitemap.xml`.
 
 ## Escudos dos clubes
 
@@ -122,15 +147,19 @@ pip install "Pillow>=12,<13"
 python scripts/normalize_crests.py
 ```
 
-O script exige exatamente os 20 arquivos JPG da temporada e gera novamente todos os PNGs. Não edite os arquivos normalizados manualmente.
+O script gera novamente os PNGs de todos os JPGs da pasta. Os escudos de clubes de temporadas arquivadas precisam continuar lá. Não edite os arquivos normalizados manualmente.
 
 ## Dados e configuração
 
-As variáveis disponíveis estão documentadas em `.env.example`. A fonte padrão é `DATA_SOURCE=cbf`; classificação, artilharia, calendário e gráficos continuam atualizando sem token. Para usar football-data.org como fonte preferencial do calendário e habilitar o histórico de classificação por rodada, mantenha `FOOTBALL_DATA_TOKEN` apenas no servidor e em **Settings > Secrets and variables > Actions** — nunca no HTML ou no JavaScript enviado ao navegador.
+As variáveis disponíveis estão documentadas em `.env.example`. A fonte padrão é `DATA_SOURCE=cbf`; classificação, artilharia e calendário continuam atualizando sem token. Para usar football-data.org como fonte preferencial do calendário e dos placares, mantenha `FOOTBALL_DATA_TOKEN` apenas no servidor e em **Settings > Secrets and variables > Actions** — nunca no HTML ou no JavaScript enviado ao navegador.
 
-O painel informa quando a fonte foi verificada e avisa após seis horas sem verificação. A coleta preserva a agenda anterior se a nova resposta perder jogos ou resultados confirmados. Na troca de temporada, a edição anterior fica disponível até que a nova tenha classificação e agenda válidas da mesma edição.
+A classificação de cada rodada não é gravada nem consultada: `historico.py` a calcula dos jogos, com pontos, vitórias, saldo, gols marcados e confronto direto. Os cartões, último critério da CBF, não estão nos dados; nesse caso raro vale a ordem da classificação oficial. Jogos adiados contam na rodada de origem.
 
-Em execuções agendadas, uma falha temporária da fonte de dados não sobrescreve o dataset válido existente. Em execuções manuais (`workflow_dispatch`), o workflow falha para facilitar diagnóstico.
+O painel informa quando os dados mudaram pela última vez e avisa "Resultados podem estar atrasados" se uma partida começou há mais de quatro horas e segue sem desfecho. Com o campeonato encerrado, não há aviso. A coleta preserva a agenda anterior se a nova resposta perder jogos ou resultados confirmados.
+
+Uma falha da fonte de dados nunca sobrescreve o dataset válido existente. Nas execuções de horário de jogo ela gera apenas um aviso, porque a próxima tentativa vem em 30 minutos. Na verificação diária e nas execuções manuais (`workflow_dispatch`), o workflow falha para que o problema apareça.
+
+Sem `--temporada`, `python atualizar_dados.py` continua a temporada registrada em `data/brasileirao.json`, mesmo depois da virada do ano.
 
 ## Observações técnicas
 

@@ -91,8 +91,8 @@ def normalizar_escudo(origem: Path, destino: Path) -> None:
 
 def main() -> None:
     origens = sorted(SOURCE_DIR.glob("*.jpg"))
-    if len(origens) != 20:
-        raise RuntimeError(f"Esperados 20 escudos CBF; encontrados {len(origens)}")
+    if not origens:
+        raise RuntimeError(f"Nenhum escudo CBF encontrado em {SOURCE_DIR}")
 
     for origem in origens:
         normalizar_escudo(origem, OUTPUT_DIR / f"{origem.stem}.png")

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Brasileirão Série A{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    <meta name="theme-color" content="#0a3d2c">
+    <link rel="icon" href="{{ site_url('static/img/favicon.svg') }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
+    <link rel="stylesheet" href="{{ asset_url('static/css/dashboard.css') }}">
+</head>
+<body class="{% block classe %}{% endblock %}">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <svg width="0" height="0" class="icones" aria-hidden="true">
+        <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"></path></symbol>
+        <symbol id="i-abaixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+        <symbol id="i-anterior" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol>
+        <symbol id="i-proxima" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+    </svg>
+    <header class="topo">
+        <div class="folha topo-linha">
+            <a class="marca" href="{{ site_url('') }}">Brasileirão</a>
+            {% if temporadas %}
+            <details class="temporadas" data-temporadas>
+                <summary aria-label="Temporada {{ temporada }}. Trocar de temporada">{{ temporada }}<svg aria-hidden="true"><use href="#i-abaixo"></use></svg></summary>
+                <ul>
+                    {% for opcao in temporadas %}
+                    <li><a href="{{ opcao.url }}"{% if opcao.atual %} aria-current="true"{% endif %}><strong>{{ opcao.ano }}</strong> {{ opcao.detalhe }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+            {% block menu %}{% endblock %}
+        </div>
+    </header>
+    {% block conteudo %}{% endblock %}
+    <footer class="rodape">
+        <div class="folha rodape-linha">
+            {% if dados %}
+            <p>Brasileirão Série A {{ temporada }}. Horários de Brasília. Site independente, sem vínculo com a CBF.</p>
+            <p>Dados: {{ dados.fontes.values() | unique | list | lista_em_texto }}.</p>
+            {% else %}
+            <p>Brasileirão Série A. Site independente, sem vínculo com a CBF.</p>
+            {% endif %}
+        </div>
+    </footer>
+    <script>window.escudoReserva = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpath d='M48 8 84 22v28c0 20-14 32-36 40C26 82 12 70 12 50V22z' fill='%23d5ddd7'/%3E%3C/svg%3E";</script>
+    <script src="{{ asset_url('static/js/dashboard.js') }}" defer></script>
+</body>
+</html>

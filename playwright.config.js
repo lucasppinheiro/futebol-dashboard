@@ -9,16 +9,15 @@ module.exports = defineConfig({
     globalSetup: require.resolve('./tests/e2e/global-setup'),
     timeout: 30_000,
     expect: { timeout: 5_000 },
-    fullyParallel: false,
-    workers: 1,
+    fullyParallel: true,
+    workers: 4,
     reporter: 'line',
     use: {
-        baseURL: 'http://127.0.0.1:5179',
+        baseURL: 'http://127.0.0.1:5180',
         browserName: 'chromium',
         headless: true,
         reducedMotion: 'reduce',
         launchOptions: executablePath ? { executablePath } : {},
-        screenshot: 'only-on-failure',
-        trace: 'retain-on-failure'
+        screenshot: 'only-on-failure'
     }
 });

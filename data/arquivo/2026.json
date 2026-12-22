@@ -1,0 +1,5074 @@
+{
+  "classificacao": [
+    {
+      "posicao": 1,
+      "time": "Flamengo",
+      "sigla": "FLA",
+      "estado": "RJ",
+      "cor": "#E11D1D",
+      "escudo": "static/img/escudos/normalizados/FLA.png",
+      "jogos": 38,
+      "vitorias": 24,
+      "empates": 10,
+      "derrotas": 4,
+      "gols_pro": 76,
+      "gols_contra": 33,
+      "saldo": 43,
+      "pontos": 82,
+      "aproveitamento": 71.9
+    },
+    {
+      "posicao": 2,
+      "time": "Palmeiras",
+      "sigla": "PAL",
+      "estado": "SP",
+      "cor": "#006437",
+      "escudo": "static/img/escudos/normalizados/PAL.png",
+      "jogos": 38,
+      "vitorias": 21,
+      "empates": 12,
+      "derrotas": 5,
+      "gols_pro": 65,
+      "gols_contra": 30,
+      "saldo": 35,
+      "pontos": 75,
+      "aproveitamento": 65.8
+    },
+    {
+      "posicao": 3,
+      "time": "Cruzeiro",
+      "sigla": "CRU",
+      "estado": "MG",
+      "cor": "#003DA5",
+      "escudo": "static/img/escudos/normalizados/CRU.png",
+      "jogos": 38,
+      "vitorias": 22,
+      "empates": 6,
+      "derrotas": 10,
+      "gols_pro": 63,
+      "gols_contra": 52,
+      "saldo": 11,
+      "pontos": 72,
+      "aproveitamento": 63.2
+    },
+    {
+      "posicao": 4,
+      "time": "Fluminense",
+      "sigla": "FLU",
+      "estado": "RJ",
+      "cor": "#7B0023",
+      "escudo": "static/img/escudos/normalizados/FLU.png",
+      "jogos": 38,
+      "vitorias": 18,
+      "empates": 9,
+      "derrotas": 11,
+      "gols_pro": 58,
+      "gols_contra": 45,
+      "saldo": 13,
+      "pontos": 63,
+      "aproveitamento": 55.3
+    },
+    {
+      "posicao": 5,
+      "time": "Bahia",
+      "sigla": "BAH",
+      "estado": "BA",
+      "cor": "#004A99",
+      "escudo": "static/img/escudos/normalizados/BAH.png",
+      "jogos": 38,
+      "vitorias": 16,
+      "empates": 12,
+      "derrotas": 10,
+      "gols_pro": 54,
+      "gols_contra": 48,
+      "saldo": 6,
+      "pontos": 60,
+      "aproveitamento": 52.6
+    },
+    {
+      "posicao": 6,
+      "time": "Athletico-PR",
+      "sigla": "CAP",
+      "estado": "PR",
+      "cor": "#E11D1D",
+      "escudo": "static/img/escudos/normalizados/CAP.png",
+      "jogos": 38,
+      "vitorias": 16,
+      "empates": 10,
+      "derrotas": 12,
+      "gols_pro": 57,
+      "gols_contra": 51,
+      "saldo": 6,
+      "pontos": 58,
+      "aproveitamento": 50.9
+    },
+    {
+      "posicao": 7,
+      "time": "Santos",
+      "sigla": "SAN",
+      "estado": "SP",
+      "cor": "#000000",
+      "escudo": "static/img/escudos/normalizados/SAN.png",
+      "jogos": 38,
+      "vitorias": 15,
+      "empates": 11,
+      "derrotas": 12,
+      "gols_pro": 58,
+      "gols_contra": 53,
+      "saldo": 5,
+      "pontos": 56,
+      "aproveitamento": 49.1
+    },
+    {
+      "posicao": 8,
+      "time": "Bragantino",
+      "sigla": "RBB",
+      "estado": "SP",
+      "cor": "#E30613",
+      "escudo": "static/img/escudos/normalizados/RBB.png",
+      "jogos": 38,
+      "vitorias": 15,
+      "empates": 8,
+      "derrotas": 15,
+      "gols_pro": 48,
+      "gols_contra": 43,
+      "saldo": 5,
+      "pontos": 53,
+      "aproveitamento": 46.5
+    },
+    {
+      "posicao": 9,
+      "time": "Vasco",
+      "sigla": "VAS",
+      "estado": "RJ",
+      "cor": "#000000",
+      "escudo": "static/img/escudos/normalizados/VAS.png",
+      "jogos": 38,
+      "vitorias": 15,
+      "empates": 8,
+      "derrotas": 15,
+      "gols_pro": 52,
+      "gols_contra": 52,
+      "saldo": 0,
+      "pontos": 53,
+      "aproveitamento": 46.5
+    },
+    {
+      "posicao": 10,
+      "time": "Atlético-MG",
+      "sigla": "CAM",
+      "estado": "MG",
+      "cor": "#000000",
+      "escudo": "static/img/escudos/normalizados/CAM.png",
+      "jogos": 38,
+      "vitorias": 14,
+      "empates": 10,
+      "derrotas": 14,
+      "gols_pro": 46,
+      "gols_contra": 45,
+      "saldo": 1,
+      "pontos": 52,
+      "aproveitamento": 45.6
+    },
+    {
+      "posicao": 11,
+      "time": "São Paulo",
+      "sigla": "SAO",
+      "estado": "SP",
+      "cor": "#D8121F",
+      "escudo": "static/img/escudos/normalizados/SAO.png",
+      "jogos": 38,
+      "vitorias": 13,
+      "empates": 10,
+      "derrotas": 15,
+      "gols_pro": 44,
+      "gols_contra": 43,
+      "saldo": 1,
+      "pontos": 49,
+      "aproveitamento": 43.0
+    },
+    {
+      "posicao": 12,
+      "time": "Corinthians",
+      "sigla": "COR",
+      "estado": "SP",
+      "cor": "#000000",
+      "escudo": "static/img/escudos/normalizados/COR.png",
+      "jogos": 38,
+      "vitorias": 12,
+      "empates": 11,
+      "derrotas": 15,
+      "gols_pro": 47,
+      "gols_contra": 44,
+      "saldo": 3,
+      "pontos": 47,
+      "aproveitamento": 41.2
+    },
+    {
+      "posicao": 13,
+      "time": "Coritiba",
+      "sigla": "CFC",
+      "estado": "PR",
+      "cor": "#006633",
+      "escudo": "static/img/escudos/normalizados/CFC.png",
+      "jogos": 38,
+      "vitorias": 12,
+      "empates": 11,
+      "derrotas": 15,
+      "gols_pro": 44,
+      "gols_contra": 55,
+      "saldo": -11,
+      "pontos": 47,
+      "aproveitamento": 41.2
+    },
+    {
+      "posicao": 14,
+      "time": "Vitória",
+      "sigla": "VIT",
+      "estado": "BA",
+      "cor": "#E11D1D",
+      "escudo": "static/img/escudos/normalizados/VIT.png",
+      "jogos": 38,
+      "vitorias": 12,
+      "empates": 8,
+      "derrotas": 18,
+      "gols_pro": 44,
+      "gols_contra": 60,
+      "saldo": -16,
+      "pontos": 44,
+      "aproveitamento": 38.6
+    },
+    {
+      "posicao": 15,
+      "time": "Mirassol",
+      "sigla": "MIR",
+      "estado": "SP",
+      "cor": "#FFD700",
+      "escudo": "static/img/escudos/normalizados/MIR.png",
+      "jogos": 38,
+      "vitorias": 11,
+      "empates": 11,
+      "derrotas": 16,
+      "gols_pro": 42,
+      "gols_contra": 50,
+      "saldo": -8,
+      "pontos": 44,
+      "aproveitamento": 38.6
+    },
+    {
+      "posicao": 16,
+      "time": "Grêmio",
+      "sigla": "GRE",
+      "estado": "RS",
+      "cor": "#0072B5",
+      "escudo": "static/img/escudos/normalizados/GRE.png",
+      "jogos": 38,
+      "vitorias": 11,
+      "empates": 11,
+      "derrotas": 16,
+      "gols_pro": 42,
+      "gols_contra": 50,
+      "saldo": -8,
+      "pontos": 44,
+      "aproveitamento": 38.6
+    },
+    {
+      "posicao": 17,
+      "time": "Botafogo",
+      "sigla": "BOT",
+      "estado": "RJ",
+      "cor": "#000000",
+      "escudo": "static/img/escudos/normalizados/BOT.png",
+      "jogos": 38,
+      "vitorias": 11,
+      "empates": 10,
+      "derrotas": 17,
+      "gols_pro": 48,
+      "gols_contra": 64,
+      "saldo": -16,
+      "pontos": 43,
+      "aproveitamento": 37.7
+    },
+    {
+      "posicao": 18,
+      "time": "Internacional",
+      "sigla": "INT",
+      "estado": "RS",
+      "cor": "#E30613",
+      "escudo": "static/img/escudos/normalizados/INT.png",
+      "jogos": 38,
+      "vitorias": 10,
+      "empates": 11,
+      "derrotas": 17,
+      "gols_pro": 44,
+      "gols_contra": 52,
+      "saldo": -8,
+      "pontos": 41,
+      "aproveitamento": 36.0
+    },
+    {
+      "posicao": 19,
+      "time": "Remo",
+      "sigla": "REM",
+      "estado": "PA",
+      "cor": "#00008B",
+      "escudo": "static/img/escudos/normalizados/REM.png",
+      "jogos": 38,
+      "vitorias": 7,
+      "empates": 11,
+      "derrotas": 20,
+      "gols_pro": 42,
+      "gols_contra": 67,
+      "saldo": -25,
+      "pontos": 32,
+      "aproveitamento": 28.1
+    },
+    {
+      "posicao": 20,
+      "time": "Chapecoense",
+      "sigla": "CHA",
+      "estado": "SC",
+      "cor": "#008000",
+      "escudo": "static/img/escudos/normalizados/CHA.png",
+      "jogos": 38,
+      "vitorias": 5,
+      "empates": 10,
+      "derrotas": 23,
+      "gols_pro": 37,
+      "gols_contra": 74,
+      "saldo": -37,
+      "pontos": 25,
+      "aproveitamento": 21.9
+    }
+  ],
+  "artilharia": [
+    {
+      "jogador": "Kevin Viveros",
+      "time": "Athletico-PR",
+      "sigla": "CAP",
+      "posicao": "Nao informado",
+      "gols": 21
+    },
+    {
+      "jogador": "Pedro",
+      "time": "Flamengo",
+      "sigla": "FLA",
+      "posicao": "Nao informado",
+      "gols": 21
+    },
+    {
+      "jogador": "Kaio Jorge",
+      "time": "Cruzeiro",
+      "sigla": "CRU",
+      "posicao": "Nao informado",
+      "gols": 17
+    },
+    {
+      "jogador": "Gabriel Barbosa",
+      "time": "Santos",
+      "sigla": "SAN",
+      "posicao": "Nao informado",
+      "gols": 16
+    },
+    {
+      "jogador": "Samuel Lino",
+      "time": "Flamengo",
+      "sigla": "FLA",
+      "posicao": "Nao informado",
+      "gols": 14
+    },
+    {
+      "jogador": "Rene",
+      "time": "Vitória",
+      "sigla": "VIT",
+      "posicao": "Nao informado",
+      "gols": 13
+    },
+    {
+      "jogador": "Calleri",
+      "time": "São Paulo",
+      "sigla": "SAO",
+      "posicao": "Nao informado",
+      "gols": 12
+    },
+    {
+      "jogador": "Luciano Juba",
+      "time": "Bahia",
+      "sigla": "BAH",
+      "posicao": "Nao informado",
+      "gols": 11
+    },
+    {
+      "jogador": "Matheus Pereira",
+      "time": "Cruzeiro",
+      "sigla": "CRU",
+      "posicao": "Nao informado",
+      "gols": 11
+    },
+    {
+      "jogador": "Vinicius",
+      "time": "Grêmio",
+      "sigla": "GRE",
+      "posicao": "Nao informado",
+      "gols": 11
+    },
+    {
+      "jogador": "Breno",
+      "time": "Coritiba",
+      "sigla": "CFC",
+      "posicao": "Nao informado",
+      "gols": 10
+    },
+    {
+      "jogador": "Danilo Santos",
+      "time": "Botafogo",
+      "sigla": "BOT",
+      "posicao": "Nao informado",
+      "gols": 10
+    },
+    {
+      "jogador": "Lopez",
+      "time": "Palmeiras",
+      "sigla": "PAL",
+      "posicao": "Nao informado",
+      "gols": 10
+    },
+    {
+      "jogador": "Mauricio",
+      "time": "Palmeiras",
+      "sigla": "PAL",
+      "posicao": "Nao informado",
+      "gols": 10
+    },
+    {
+      "jogador": "Neymar Jr",
+      "time": "Santos",
+      "sigla": "SAN",
+      "posicao": "Nao informado",
+      "gols": 10
+    },
+    {
+      "jogador": "Jajá",
+      "time": "Remo",
+      "sigla": "REM",
+      "posicao": "Nao informado",
+      "gols": 9
+    },
+    {
+      "jogador": "John Kennedy",
+      "time": "Fluminense",
+      "sigla": "FLU",
+      "posicao": "Nao informado",
+      "gols": 9
+    },
+    {
+      "jogador": "Kaio Lima",
+      "time": "Corinthians",
+      "sigla": "COR",
+      "posicao": "Nao informado",
+      "gols": 9
+    },
+    {
+      "jogador": "Luciano",
+      "time": "São Paulo",
+      "sigla": "SAO",
+      "posicao": "Nao informado",
+      "gols": 9
+    },
+    {
+      "jogador": "Pedro Rocha",
+      "time": "Coritiba",
+      "sigla": "CFC",
+      "posicao": "Nao informado",
+      "gols": 9
+    }
+  ],
+  "partidas": [
+    {
+      "id": 554740,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554744,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554746,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554749,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554745,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554742,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 4,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554743,
+      "rodada": 1,
+      "inicio_em": "2026-01-28T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554748,
+      "rodada": 1,
+      "inicio_em": "2026-01-29T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554747,
+      "rodada": 1,
+      "inicio_em": "2026-01-29T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554741,
+      "rodada": 1,
+      "inicio_em": "2026-01-30T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 4,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554752,
+      "rodada": 2,
+      "inicio_em": "2026-02-04T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554754,
+      "rodada": 2,
+      "inicio_em": "2026-02-04T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554757,
+      "rodada": 2,
+      "inicio_em": "2026-02-04T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554758,
+      "rodada": 2,
+      "inicio_em": "2026-02-04T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554755,
+      "rodada": 2,
+      "inicio_em": "2026-02-05T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 5,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554756,
+      "rodada": 2,
+      "inicio_em": "2026-02-05T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 5,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554751,
+      "rodada": 2,
+      "inicio_em": "2026-02-05T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554759,
+      "rodada": 2,
+      "inicio_em": "2026-02-05T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554753,
+      "rodada": 2,
+      "inicio_em": "2026-02-06T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554750,
+      "rodada": 2,
+      "inicio_em": "2026-02-19T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554769,
+      "rodada": 3,
+      "inicio_em": "2026-02-11T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554762,
+      "rodada": 3,
+      "inicio_em": "2026-02-11T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 3,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554766,
+      "rodada": 3,
+      "inicio_em": "2026-02-11T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554761,
+      "rodada": 3,
+      "inicio_em": "2026-02-11T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 3,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554767,
+      "rodada": 3,
+      "inicio_em": "2026-02-12T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554768,
+      "rodada": 3,
+      "inicio_em": "2026-02-12T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554760,
+      "rodada": 3,
+      "inicio_em": "2026-02-12T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554764,
+      "rodada": 3,
+      "inicio_em": "2026-02-12T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554763,
+      "rodada": 3,
+      "inicio_em": "2026-02-12T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554765,
+      "rodada": 3,
+      "inicio_em": "2026-02-13T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554772,
+      "rodada": 4,
+      "inicio_em": "2026-02-25T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554778,
+      "rodada": 4,
+      "inicio_em": "2026-02-25T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554773,
+      "rodada": 4,
+      "inicio_em": "2026-02-25T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554774,
+      "rodada": 4,
+      "inicio_em": "2026-02-25T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554776,
+      "rodada": 4,
+      "inicio_em": "2026-02-26T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554777,
+      "rodada": 4,
+      "inicio_em": "2026-02-26T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554779,
+      "rodada": 4,
+      "inicio_em": "2026-02-26T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554770,
+      "rodada": 4,
+      "inicio_em": "2026-07-17T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554771,
+      "rodada": 4,
+      "inicio_em": "2026-07-23T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554775,
+      "rodada": 4,
+      "inicio_em": "2026-09-02T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554786,
+      "rodada": 5,
+      "inicio_em": "2026-03-11T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554781,
+      "rodada": 5,
+      "inicio_em": "2026-03-11T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554782,
+      "rodada": 5,
+      "inicio_em": "2026-03-11T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554783,
+      "rodada": 5,
+      "inicio_em": "2026-03-12T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554784,
+      "rodada": 5,
+      "inicio_em": "2026-03-12T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554787,
+      "rodada": 5,
+      "inicio_em": "2026-03-12T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554789,
+      "rodada": 5,
+      "inicio_em": "2026-03-12T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554788,
+      "rodada": 5,
+      "inicio_em": "2026-03-12T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554785,
+      "rodada": 5,
+      "inicio_em": "2026-03-13T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554780,
+      "rodada": 5,
+      "inicio_em": "2026-03-29T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554799,
+      "rodada": 6,
+      "inicio_em": "2026-03-14T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554790,
+      "rodada": 6,
+      "inicio_em": "2026-03-14T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554795,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554796,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554798,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554793,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554797,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554791,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554794,
+      "rodada": 6,
+      "inicio_em": "2026-03-15T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 3,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554792,
+      "rodada": 6,
+      "inicio_em": "2026-03-16T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554802,
+      "rodada": 7,
+      "inicio_em": "2026-03-18T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554807,
+      "rodada": 7,
+      "inicio_em": "2026-03-18T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554800,
+      "rodada": 7,
+      "inicio_em": "2026-03-18T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554801,
+      "rodada": 7,
+      "inicio_em": "2026-03-18T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554806,
+      "rodada": 7,
+      "inicio_em": "2026-03-18T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554808,
+      "rodada": 7,
+      "inicio_em": "2026-03-19T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554809,
+      "rodada": 7,
+      "inicio_em": "2026-03-19T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554805,
+      "rodada": 7,
+      "inicio_em": "2026-03-19T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554804,
+      "rodada": 7,
+      "inicio_em": "2026-03-19T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554803,
+      "rodada": 7,
+      "inicio_em": "2026-03-20T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554811,
+      "rodada": 8,
+      "inicio_em": "2026-03-21T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554814,
+      "rodada": 8,
+      "inicio_em": "2026-03-21T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554817,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554810,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554813,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554816,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554818,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554815,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554819,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554812,
+      "rodada": 8,
+      "inicio_em": "2026-03-22T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554821,
+      "rodada": 9,
+      "inicio_em": "2026-04-01T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554827,
+      "rodada": 9,
+      "inicio_em": "2026-04-01T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554820,
+      "rodada": 9,
+      "inicio_em": "2026-04-01T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554825,
+      "rodada": 9,
+      "inicio_em": "2026-04-01T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554824,
+      "rodada": 9,
+      "inicio_em": "2026-04-01T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554826,
+      "rodada": 9,
+      "inicio_em": "2026-04-02T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554823,
+      "rodada": 9,
+      "inicio_em": "2026-04-02T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 0,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 554829,
+      "rodada": 9,
+      "inicio_em": "2026-04-02T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554822,
+      "rodada": 9,
+      "inicio_em": "2026-04-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554828,
+      "rodada": 9,
+      "inicio_em": "2026-04-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554838,
+      "rodada": 10,
+      "inicio_em": "2026-04-04T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554834,
+      "rodada": 10,
+      "inicio_em": "2026-04-04T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554839,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554832,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554830,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554835,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554831,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554833,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554837,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554836,
+      "rodada": 10,
+      "inicio_em": "2026-04-05T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554847,
+      "rodada": 11,
+      "inicio_em": "2026-04-11T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554849,
+      "rodada": 11,
+      "inicio_em": "2026-04-11T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554846,
+      "rodada": 11,
+      "inicio_em": "2026-04-11T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554848,
+      "rodada": 11,
+      "inicio_em": "2026-04-11T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554845,
+      "rodada": 11,
+      "inicio_em": "2026-04-11T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554840,
+      "rodada": 11,
+      "inicio_em": "2026-04-12T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554841,
+      "rodada": 11,
+      "inicio_em": "2026-04-12T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554844,
+      "rodada": 11,
+      "inicio_em": "2026-04-12T21:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554842,
+      "rodada": 11,
+      "inicio_em": "2026-04-12T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554843,
+      "rodada": 11,
+      "inicio_em": "2026-04-12T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554851,
+      "rodada": 12,
+      "inicio_em": "2026-04-18T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 554858,
+      "rodada": 12,
+      "inicio_em": "2026-04-18T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554859,
+      "rodada": 12,
+      "inicio_em": "2026-04-18T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554853,
+      "rodada": 12,
+      "inicio_em": "2026-04-18T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554855,
+      "rodada": 12,
+      "inicio_em": "2026-04-19T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554852,
+      "rodada": 12,
+      "inicio_em": "2026-04-19T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554857,
+      "rodada": 12,
+      "inicio_em": "2026-04-19T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554850,
+      "rodada": 12,
+      "inicio_em": "2026-04-19T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 4,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554856,
+      "rodada": 12,
+      "inicio_em": "2026-04-19T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554854,
+      "rodada": 12,
+      "inicio_em": "2026-04-19T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554862,
+      "rodada": 13,
+      "inicio_em": "2026-04-25T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554863,
+      "rodada": 13,
+      "inicio_em": "2026-04-25T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554868,
+      "rodada": 13,
+      "inicio_em": "2026-04-25T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554869,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554865,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554867,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554860,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554864,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554861,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 554866,
+      "rodada": 13,
+      "inicio_em": "2026-04-26T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554871,
+      "rodada": 14,
+      "inicio_em": "2026-05-02T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554877,
+      "rodada": 14,
+      "inicio_em": "2026-05-02T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554879,
+      "rodada": 14,
+      "inicio_em": "2026-05-02T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554870,
+      "rodada": 14,
+      "inicio_em": "2026-05-02T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554873,
+      "rodada": 14,
+      "inicio_em": "2026-05-03T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554874,
+      "rodada": 14,
+      "inicio_em": "2026-05-03T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554878,
+      "rodada": 14,
+      "inicio_em": "2026-05-03T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554872,
+      "rodada": 14,
+      "inicio_em": "2026-05-03T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554875,
+      "rodada": 14,
+      "inicio_em": "2026-05-03T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554876,
+      "rodada": 14,
+      "inicio_em": "2026-05-03T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554883,
+      "rodada": 15,
+      "inicio_em": "2026-05-09T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554884,
+      "rodada": 15,
+      "inicio_em": "2026-05-09T21:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554881,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554880,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554887,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T20:40:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554882,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554886,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554888,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554885,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554889,
+      "rodada": 15,
+      "inicio_em": "2026-05-10T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554891,
+      "rodada": 16,
+      "inicio_em": "2026-05-16T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554897,
+      "rodada": 16,
+      "inicio_em": "2026-05-16T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554896,
+      "rodada": 16,
+      "inicio_em": "2026-05-16T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554898,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554899,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554892,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554893,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554894,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554895,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554890,
+      "rodada": 16,
+      "inicio_em": "2026-05-17T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554907,
+      "rodada": 17,
+      "inicio_em": "2026-05-23T20:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554909,
+      "rodada": 17,
+      "inicio_em": "2026-05-23T20:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554904,
+      "rodada": 17,
+      "inicio_em": "2026-05-23T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554905,
+      "rodada": 17,
+      "inicio_em": "2026-05-23T22:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554903,
+      "rodada": 17,
+      "inicio_em": "2026-05-24T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554902,
+      "rodada": 17,
+      "inicio_em": "2026-05-24T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554906,
+      "rodada": 17,
+      "inicio_em": "2026-05-24T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554900,
+      "rodada": 17,
+      "inicio_em": "2026-05-24T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554908,
+      "rodada": 17,
+      "inicio_em": "2026-05-24T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554901,
+      "rodada": 17,
+      "inicio_em": "2026-05-25T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554910,
+      "rodada": 18,
+      "inicio_em": "2026-05-30T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554914,
+      "rodada": 18,
+      "inicio_em": "2026-05-30T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554911,
+      "rodada": 18,
+      "inicio_em": "2026-05-30T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554915,
+      "rodada": 18,
+      "inicio_em": "2026-05-30T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554918,
+      "rodada": 18,
+      "inicio_em": "2026-05-30T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554912,
+      "rodada": 18,
+      "inicio_em": "2026-05-31T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554916,
+      "rodada": 18,
+      "inicio_em": "2026-05-31T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554919,
+      "rodada": 18,
+      "inicio_em": "2026-05-31T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554913,
+      "rodada": 18,
+      "inicio_em": "2026-05-31T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554917,
+      "rodada": 18,
+      "inicio_em": "2026-05-31T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554921,
+      "rodada": 19,
+      "inicio_em": "2026-07-16T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554929,
+      "rodada": 19,
+      "inicio_em": "2026-07-16T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554925,
+      "rodada": 19,
+      "inicio_em": "2026-07-17T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554927,
+      "rodada": 19,
+      "inicio_em": "2026-07-17T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554920,
+      "rodada": 19,
+      "inicio_em": "2026-07-21T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554924,
+      "rodada": 19,
+      "inicio_em": "2026-07-22T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554922,
+      "rodada": 19,
+      "inicio_em": "2026-07-23T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 554926,
+      "rodada": 19,
+      "inicio_em": "2026-07-23T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554928,
+      "rodada": 19,
+      "inicio_em": "2026-07-23T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554923,
+      "rodada": 19,
+      "inicio_em": "2026-07-23T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554930,
+      "rodada": 20,
+      "inicio_em": "2026-07-25T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554938,
+      "rodada": 20,
+      "inicio_em": "2026-07-25T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554939,
+      "rodada": 20,
+      "inicio_em": "2026-07-25T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554931,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554933,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554932,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554934,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554935,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554936,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554937,
+      "rodada": 20,
+      "inicio_em": "2026-07-26T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554946,
+      "rodada": 21,
+      "inicio_em": "2026-07-29T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554947,
+      "rodada": 21,
+      "inicio_em": "2026-07-29T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554945,
+      "rodada": 21,
+      "inicio_em": "2026-07-30T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554949,
+      "rodada": 21,
+      "inicio_em": "2026-07-30T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 554943,
+      "rodada": 21,
+      "inicio_em": "2026-07-30T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554944,
+      "rodada": 21,
+      "inicio_em": "2026-07-31T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554941,
+      "rodada": 21,
+      "inicio_em": "2026-09-16T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554948,
+      "rodada": 21,
+      "inicio_em": "2026-10-02T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554940,
+      "rodada": 21,
+      "inicio_em": "2026-10-03T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554942,
+      "rodada": 21,
+      "inicio_em": "2026-11-14T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554956,
+      "rodada": 22,
+      "inicio_em": "2026-08-08T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554958,
+      "rodada": 22,
+      "inicio_em": "2026-08-08T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554953,
+      "rodada": 22,
+      "inicio_em": "2026-08-08T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554951,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554954,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554950,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554957,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554952,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554959,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554955,
+      "rodada": 22,
+      "inicio_em": "2026-08-09T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554964,
+      "rodada": 23,
+      "inicio_em": "2026-08-15T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554960,
+      "rodada": 23,
+      "inicio_em": "2026-08-15T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554967,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554962,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 3,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554961,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554968,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554966,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 5
+      }
+    },
+    {
+      "id": 554969,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554963,
+      "rodada": 23,
+      "inicio_em": "2026-08-16T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554965,
+      "rodada": 23,
+      "inicio_em": "2026-08-17T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554975,
+      "rodada": 24,
+      "inicio_em": "2026-08-22T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554976,
+      "rodada": 24,
+      "inicio_em": "2026-08-22T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554974,
+      "rodada": 24,
+      "inicio_em": "2026-08-22T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554971,
+      "rodada": 24,
+      "inicio_em": "2026-08-23T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554977,
+      "rodada": 24,
+      "inicio_em": "2026-08-23T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554979,
+      "rodada": 24,
+      "inicio_em": "2026-08-23T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554972,
+      "rodada": 24,
+      "inicio_em": "2026-08-23T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554978,
+      "rodada": 24,
+      "inicio_em": "2026-08-23T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554973,
+      "rodada": 24,
+      "inicio_em": "2026-08-23T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554970,
+      "rodada": 24,
+      "inicio_em": "2026-08-24T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554981,
+      "rodada": 25,
+      "inicio_em": "2026-08-29T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554988,
+      "rodada": 25,
+      "inicio_em": "2026-08-29T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554989,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T00:20:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554980,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 3,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554983,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554984,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554985,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554986,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554982,
+      "rodada": 25,
+      "inicio_em": "2026-08-30T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554987,
+      "rodada": 25,
+      "inicio_em": "2026-08-31T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554991,
+      "rodada": 26,
+      "inicio_em": "2026-09-05T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554998,
+      "rodada": 26,
+      "inicio_em": "2026-09-05T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554995,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554993,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554994,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554996,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 554997,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 554990,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 554992,
+      "rodada": 26,
+      "inicio_em": "2026-09-06T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 554999,
+      "rodada": 26,
+      "inicio_em": "2026-09-07T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555004,
+      "rodada": 27,
+      "inicio_em": "2026-09-12T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 3,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555000,
+      "rodada": 27,
+      "inicio_em": "2026-09-12T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555006,
+      "rodada": 27,
+      "inicio_em": "2026-09-12T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555003,
+      "rodada": 27,
+      "inicio_em": "2026-09-12T20:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555008,
+      "rodada": 27,
+      "inicio_em": "2026-09-12T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555002,
+      "rodada": 27,
+      "inicio_em": "2026-09-12T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555009,
+      "rodada": 27,
+      "inicio_em": "2026-09-13T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555007,
+      "rodada": 27,
+      "inicio_em": "2026-09-13T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555005,
+      "rodada": 27,
+      "inicio_em": "2026-09-13T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555001,
+      "rodada": 27,
+      "inicio_em": "2026-09-14T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555011,
+      "rodada": 28,
+      "inicio_em": "2026-09-19T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555015,
+      "rodada": 28,
+      "inicio_em": "2026-09-19T20:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555016,
+      "rodada": 28,
+      "inicio_em": "2026-09-19T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555018,
+      "rodada": 28,
+      "inicio_em": "2026-09-19T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 5,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555017,
+      "rodada": 28,
+      "inicio_em": "2026-09-20T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555014,
+      "rodada": 28,
+      "inicio_em": "2026-09-20T14:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555012,
+      "rodada": 28,
+      "inicio_em": "2026-09-20T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555019,
+      "rodada": 28,
+      "inicio_em": "2026-09-20T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555013,
+      "rodada": 28,
+      "inicio_em": "2026-09-20T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555010,
+      "rodada": 28,
+      "inicio_em": "2026-09-20T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555022,
+      "rodada": 29,
+      "inicio_em": "2026-10-07T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555025,
+      "rodada": 29,
+      "inicio_em": "2026-10-07T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555027,
+      "rodada": 29,
+      "inicio_em": "2026-10-07T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555029,
+      "rodada": 29,
+      "inicio_em": "2026-10-07T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 4,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555021,
+      "rodada": 29,
+      "inicio_em": "2026-10-07T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555023,
+      "rodada": 29,
+      "inicio_em": "2026-10-08T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555028,
+      "rodada": 29,
+      "inicio_em": "2026-10-08T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555020,
+      "rodada": 29,
+      "inicio_em": "2026-10-08T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555024,
+      "rodada": 29,
+      "inicio_em": "2026-10-09T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 4,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555026,
+      "rodada": 29,
+      "inicio_em": "2026-10-09T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555039,
+      "rodada": 30,
+      "inicio_em": "2026-10-10T21:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555038,
+      "rodada": 30,
+      "inicio_em": "2026-10-11T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555030,
+      "rodada": 30,
+      "inicio_em": "2026-10-11T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555035,
+      "rodada": 30,
+      "inicio_em": "2026-10-11T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555036,
+      "rodada": 30,
+      "inicio_em": "2026-10-11T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555037,
+      "rodada": 30,
+      "inicio_em": "2026-10-11T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 4,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555031,
+      "rodada": 30,
+      "inicio_em": "2026-10-11T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555034,
+      "rodada": 30,
+      "inicio_em": "2026-10-12T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555033,
+      "rodada": 30,
+      "inicio_em": "2026-10-12T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 555032,
+      "rodada": 30,
+      "inicio_em": "2026-10-13T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 4,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555047,
+      "rodada": 31,
+      "inicio_em": "2026-10-16T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555043,
+      "rodada": 31,
+      "inicio_em": "2026-10-17T21:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555041,
+      "rodada": 31,
+      "inicio_em": "2026-10-17T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555040,
+      "rodada": 31,
+      "inicio_em": "2026-10-17T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555049,
+      "rodada": 31,
+      "inicio_em": "2026-10-18T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555045,
+      "rodada": 31,
+      "inicio_em": "2026-10-18T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555046,
+      "rodada": 31,
+      "inicio_em": "2026-10-18T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 555042,
+      "rodada": 31,
+      "inicio_em": "2026-10-18T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555048,
+      "rodada": 31,
+      "inicio_em": "2026-10-18T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555044,
+      "rodada": 31,
+      "inicio_em": "2026-10-19T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555052,
+      "rodada": 32,
+      "inicio_em": "2026-10-23T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555054,
+      "rodada": 32,
+      "inicio_em": "2026-10-24T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555055,
+      "rodada": 32,
+      "inicio_em": "2026-10-24T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555059,
+      "rodada": 32,
+      "inicio_em": "2026-10-24T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555056,
+      "rodada": 32,
+      "inicio_em": "2026-10-24T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555058,
+      "rodada": 32,
+      "inicio_em": "2026-10-24T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555050,
+      "rodada": 32,
+      "inicio_em": "2026-10-24T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555057,
+      "rodada": 32,
+      "inicio_em": "2026-10-25T01:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555051,
+      "rodada": 32,
+      "inicio_em": "2026-10-26T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555053,
+      "rodada": 32,
+      "inicio_em": "2026-10-26T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555062,
+      "rodada": 33,
+      "inicio_em": "2026-10-28T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555065,
+      "rodada": 33,
+      "inicio_em": "2026-10-28T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555068,
+      "rodada": 33,
+      "inicio_em": "2026-10-28T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555061,
+      "rodada": 33,
+      "inicio_em": "2026-10-29T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555067,
+      "rodada": 33,
+      "inicio_em": "2026-10-29T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555060,
+      "rodada": 33,
+      "inicio_em": "2026-10-29T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555069,
+      "rodada": 33,
+      "inicio_em": "2026-10-29T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 4
+      }
+    },
+    {
+      "id": 555066,
+      "rodada": 33,
+      "inicio_em": "2026-10-30T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555063,
+      "rodada": 33,
+      "inicio_em": "2026-10-30T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555064,
+      "rodada": 33,
+      "inicio_em": "2026-10-31T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555072,
+      "rodada": 34,
+      "inicio_em": "2026-11-02T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555073,
+      "rodada": 34,
+      "inicio_em": "2026-11-03T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555076,
+      "rodada": 34,
+      "inicio_em": "2026-11-04T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555070,
+      "rodada": 34,
+      "inicio_em": "2026-11-04T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555075,
+      "rodada": 34,
+      "inicio_em": "2026-11-04T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555071,
+      "rodada": 34,
+      "inicio_em": "2026-11-05T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555078,
+      "rodada": 34,
+      "inicio_em": "2026-11-05T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555077,
+      "rodada": 34,
+      "inicio_em": "2026-11-05T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 6,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555074,
+      "rodada": 34,
+      "inicio_em": "2026-11-06T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555079,
+      "rodada": 34,
+      "inicio_em": "2026-11-06T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555085,
+      "rodada": 35,
+      "inicio_em": "2026-11-14T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555081,
+      "rodada": 35,
+      "inicio_em": "2026-11-18T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555086,
+      "rodada": 35,
+      "inicio_em": "2026-11-18T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555082,
+      "rodada": 35,
+      "inicio_em": "2026-11-18T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555083,
+      "rodada": 35,
+      "inicio_em": "2026-11-18T23:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555080,
+      "rodada": 35,
+      "inicio_em": "2026-11-19T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 4,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555084,
+      "rodada": 35,
+      "inicio_em": "2026-11-19T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555088,
+      "rodada": 35,
+      "inicio_em": "2026-11-19T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555089,
+      "rodada": 35,
+      "inicio_em": "2026-11-19T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555087,
+      "rodada": 35,
+      "inicio_em": "2026-11-20T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555098,
+      "rodada": 36,
+      "inicio_em": "2026-11-21T19:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555092,
+      "rodada": 36,
+      "inicio_em": "2026-11-21T20:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555095,
+      "rodada": 36,
+      "inicio_em": "2026-11-22T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555090,
+      "rodada": 36,
+      "inicio_em": "2026-11-22T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 4,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555096,
+      "rodada": 36,
+      "inicio_em": "2026-11-22T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555094,
+      "rodada": 36,
+      "inicio_em": "2026-11-22T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555097,
+      "rodada": 36,
+      "inicio_em": "2026-11-23T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 2,
+        "visitante": 5
+      }
+    },
+    {
+      "id": 555093,
+      "rodada": 36,
+      "inicio_em": "2026-11-23T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555099,
+      "rodada": 36,
+      "inicio_em": "2026-11-24T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555091,
+      "rodada": 36,
+      "inicio_em": "2026-11-25T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555102,
+      "rodada": 37,
+      "inicio_em": "2026-11-24T21:00:00Z",
+      "status": "encerrada",
+      "mandante": "CHA",
+      "visitante": "PAL",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555108,
+      "rodada": 37,
+      "inicio_em": "2026-11-26T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "SAO",
+      "visitante": "REM",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555105,
+      "rodada": 37,
+      "inicio_em": "2026-11-27T23:00:00Z",
+      "status": "encerrada",
+      "mandante": "FLU",
+      "visitante": "CRU",
+      "placar": {
+        "mandante": 0,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555101,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T00:00:00Z",
+      "status": "encerrada",
+      "mandante": "BOT",
+      "visitante": "BAH",
+      "placar": {
+        "mandante": 1,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555104,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "CFC",
+      "visitante": "FLA",
+      "placar": {
+        "mandante": 2,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555109,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T19:00:00Z",
+      "status": "encerrada",
+      "mandante": "VIT",
+      "visitante": "SAN",
+      "placar": {
+        "mandante": 2,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555103,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "COR",
+      "visitante": "GRE",
+      "placar": {
+        "mandante": 3,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555106,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "INT",
+      "visitante": "RBB",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555107,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T21:30:00Z",
+      "status": "encerrada",
+      "mandante": "MIR",
+      "visitante": "CAP",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555100,
+      "rodada": 37,
+      "inicio_em": "2026-11-29T22:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAM",
+      "visitante": "VAS",
+      "placar": {
+        "mandante": 0,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555110,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CAP",
+      "visitante": "SAO",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555111,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "BAH",
+      "visitante": "CAM",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555112,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "RBB",
+      "visitante": "FLU",
+      "placar": {
+        "mandante": 2,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555113,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "CRU",
+      "visitante": "INT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 2
+      }
+    },
+    {
+      "id": 555114,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "FLA",
+      "visitante": "CHA",
+      "placar": {
+        "mandante": 0,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555115,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "GRE",
+      "visitante": "MIR",
+      "placar": {
+        "mandante": 1,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555116,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "PAL",
+      "visitante": "CFC",
+      "placar": {
+        "mandante": 1,
+        "visitante": 1
+      }
+    },
+    {
+      "id": 555117,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "REM",
+      "visitante": "COR",
+      "placar": {
+        "mandante": 0,
+        "visitante": 3
+      }
+    },
+    {
+      "id": 555118,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "SAN",
+      "visitante": "BOT",
+      "placar": {
+        "mandante": 4,
+        "visitante": 0
+      }
+    },
+    {
+      "id": 555119,
+      "rodada": 38,
+      "inicio_em": "2026-12-03T00:30:00Z",
+      "status": "encerrada",
+      "mandante": "VAS",
+      "visitante": "VIT",
+      "placar": {
+        "mandante": 3,
+        "visitante": 0
+      }
+    }
+  ],
+  "dados_atualizados_em": "2026-12-12T03:24:03.498239+00:00",
+  "dados_verificados_em": "2026-12-22T16:49:00.458145+00:00",
+  "dados_desatualizados": false,
+  "agenda_desatualizada": false,
+  "fonte": "CBF",
+  "fontes": {
+    "classificacao": "CBF",
+    "artilharia": "CBF",
+    "partidas": "football-data.org"
+  },
+  "info": {
+    "campeonato": "Brasileirao Serie A",
+    "temporada": "2026",
+    "rodadas_total": 38,
+    "rodada_atual": 38,
+    "rodada_confirmada": true,
+    "jogos_minimos": 38,
+    "jogos_maximos": 38,
+    "times_total": 20,
+    "campeonato_finalizado": true,
+    "lider": "Flamengo",
+    "lider_pontos": 82,
+    "artilheiro": "Kevin Viveros",
+    "artilheiro_gols": 21
+  },
+  "agenda_atualizada_em": "2026-12-22T16:49:00.455597+00:00"
+}

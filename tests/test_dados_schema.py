@@ -1,8 +1,7 @@
-from copy import deepcopy
-
 import pytest
 
 from dados_schema import DadosInvalidosError, validar_dados_dashboard
+from tests.fabrica import fabricar_temporada
 
 
 @pytest.fixture
@@ -173,40 +172,14 @@ class TestClassificacao:
             validar_dados_dashboard(dados_validos)
 
 
-class TestClassificacaoPorRodada:
-    def test_aceita_historico_indexado_por_rodada(self, dados_validos):
-        dados_validos["classificacao_por_rodada"] = {"10": deepcopy(dados_validos["classificacao"])}
-        dados_validos["historico_desatualizado"] = False
-        dados_validos["historico_atualizado_em"] = "2026-09-12T22:30:00+00:00"
-
-        assert validar_dados_dashboard(dados_validos) is dados_validos
-
-    def test_rejeita_chave_de_rodada_fora_do_campeonato(self, dados_validos):
-        dados_validos["classificacao_por_rodada"] = {"0": deepcopy(dados_validos["classificacao"])}
-
-        with pytest.raises(DadosInvalidosError, match="classificacao_por_rodada.*rodada"):
-            validar_dados_dashboard(dados_validos)
-
-    def test_rejeita_historico_com_conjunto_de_clubes_diferente(self, dados_validos):
-        historico = deepcopy(dados_validos["classificacao"])
-        historico.pop()
-        dados_validos["classificacao_por_rodada"] = {"10": historico}
-
-        with pytest.raises(DadosInvalidosError, match="mesmos clubes"):
-            validar_dados_dashboard(dados_validos)
-
-    def test_rejeita_estado_de_defasagem_nao_booleano(self, dados_validos):
-        dados_validos["historico_desatualizado"] = "nao"
-
-        with pytest.raises(DadosInvalidosError, match="historico_desatualizado"):
-            validar_dados_dashboard(dados_validos)
-
-
 class TestArtilharia:
-    def test_rejeita_lista_vazia(self, dados_validos):
+    def test_lista_vazia_exige_info_sem_artilheiro(self, dados_validos):
         dados_validos["artilharia"] = []
-        with pytest.raises(DadosInvalidosError, match="nao vazia"):
+        with pytest.raises(DadosInvalidosError, match="artilheiro inconsistente"):
             validar_dados_dashboard(dados_validos)
+
+        dados_validos["info"].update(artilheiro=None, artilheiro_gols=0)
+        validar_dados_dashboard(dados_validos)
 
     def test_rejeita_gols_negativos(self, dados_validos):
         dados_validos["artilharia"][0]["gols"] = -5
@@ -259,3 +232,20 @@ class TestInfo:
         dados_validos["info"]["rodada_atual"] = max(1, dados_validos["info"]["rodadas_total"] - 1)
         with pytest.raises(DadosInvalidosError, match="campeonato_finalizado"):
             validar_dados_dashboard(dados_validos)
+
+
+class TestPreTemporada:
+    def test_aceita_tabela_zerada_sem_lider_nem_artilheiro(self):
+        validar_dados_dashboard(fabricar_temporada("2027", rodadas=0, horario_definido=False))
+
+    def test_rejeita_lider_antes_do_primeiro_jogo(self):
+        dados = fabricar_temporada("2027", rodadas=0)
+        dados["info"]["lider"] = dados["classificacao"][0]["time"]
+        with pytest.raises(DadosInvalidosError, match="lider inconsistente"):
+            validar_dados_dashboard(dados)
+
+    def test_rejeita_horario_definido_que_nao_seja_booleano(self):
+        dados = fabricar_temporada("2027", rodadas=0)
+        dados["partidas"][0]["horario_definido"] = "nao"
+        with pytest.raises(DadosInvalidosError, match="horario_definido"):
+            validar_dados_dashboard(dados)

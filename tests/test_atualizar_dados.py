@@ -4,6 +4,9 @@ from datetime import datetime
 import pytest
 
 import atualizar_dados
+from api_client import TemporadaIndisponivelError
+from clubes import ClubeDesconhecidoError
+from tests.fabrica import CLUBES_2027, fabricar_temporada, gravar_site
 
 
 @pytest.fixture(autouse=True)
@@ -432,177 +435,6 @@ def test_enriquecimento_sem_token_usa_agenda_publica_do_ge(monkeypatch):
     assert fonte == "ge"
 
 
-def test_enriquecimento_historico_busca_apenas_rodadas_ausentes_em_lote(monkeypatch):
-    classificacao_atual = [{"sigla": "PAL", "pontos": 30}]
-    rodada_um = [{"sigla": "PAL", "pontos": 3}]
-    chamadas = []
-    monkeypatch.setenv("FOOTBALL_DATA_TOKEN", "token")
-    monkeypatch.setenv("HISTORICO_RODADAS_POR_ATUALIZACAO", "2")
-
-    def buscar(_temporada, rodada):
-        chamadas.append(rodada)
-        return [{"sigla": "PAL", "pontos": rodada * 3}]
-
-    monkeypatch.setattr(atualizar_dados, "buscar_classificacao_por_rodada", buscar)
-
-    historico, atualizado_em, desatualizado = atualizar_dados._enriquecer_historico(
-        "2026",
-        {"classificacao_por_rodada": {"1": rodada_um}},
-        classificacao_atual,
-        rodada_atual=4,
-    )
-
-    assert chamadas == [2, 3]
-    assert historico["1"] == rodada_um
-    assert historico["2"][0]["pontos"] == 6
-    assert historico["3"][0]["pontos"] == 9
-    assert historico["4"] == classificacao_atual
-    assert atualizado_em
-    assert desatualizado is False
-
-
-def test_enriquecimento_historico_sem_token_preserva_cache_e_marca_defasagem(monkeypatch):
-    monkeypatch.delenv("FOOTBALL_DATA_TOKEN", raising=False)
-    atual = [{"sigla": "PAL", "pontos": 30}]
-    salvo = [{"sigla": "PAL", "pontos": 3}]
-
-    historico, atualizado_em, desatualizado = atualizar_dados._enriquecer_historico(
-        "2026",
-        {
-            "classificacao_por_rodada": {"1": salvo},
-            "historico_atualizado_em": "2026-09-10T10:00:00+00:00",
-        },
-        atual,
-        rodada_atual=4,
-    )
-
-    assert historico == {"1": salvo, "4": atual}
-    assert atualizado_em == "2026-09-10T10:00:00+00:00"
-    assert desatualizado is True
-
-
-def test_enriquecimento_historico_revalida_rodada_que_tinha_jogo_suspenso(monkeypatch):
-    atual = [{"sigla": "PAL", "pontos": 30}]
-    rodada_antiga = [{"sigla": "PAL", "pontos": 4}]
-    chamadas = []
-    monkeypatch.setenv("FOOTBALL_DATA_TOKEN", "token")
-
-    def buscar(_temporada, rodada):
-        chamadas.append(rodada)
-        return [{"sigla": "PAL", "pontos": 7}]
-
-    monkeypatch.setattr(atualizar_dados, "buscar_classificacao_por_rodada", buscar)
-    historico, _, desatualizado = atualizar_dados._enriquecer_historico(
-        "2026",
-        {
-            "classificacao_por_rodada": {
-                "1": [{"sigla": "PAL", "pontos": 3}],
-                "2": rodada_antiga,
-                "3": [{"sigla": "PAL", "pontos": 10}],
-            },
-            "partidas": [{"rodada": 2, "status": "suspensa"}],
-        },
-        atual,
-        rodada_atual=4,
-        partidas=[{"rodada": 2, "status": "encerrada"}],
-    )
-
-    assert chamadas == [2]
-    assert historico["2"][0]["pontos"] == 7
-    assert desatualizado is False
-
-
-def test_enriquecimento_historico_prioriza_rodadas_ausentes_no_lote(monkeypatch):
-    chamadas = []
-    monkeypatch.setenv("FOOTBALL_DATA_TOKEN", "token")
-    monkeypatch.setenv("HISTORICO_RODADAS_POR_ATUALIZACAO", "2")
-    monkeypatch.setattr(
-        atualizar_dados,
-        "buscar_classificacao_por_rodada",
-        lambda _temporada, rodada: chamadas.append(rodada) or [{"sigla": "PAL", "pontos": rodada * 3}],
-    )
-    historico_salvo = {str(rodada): [{"sigla": "PAL", "pontos": rodada * 3}] for rodada in range(1, 5)}
-    pendentes = [{"rodada": rodada, "status": "adiada"} for rodada in range(1, 5)]
-
-    historico, _, desatualizado = atualizar_dados._enriquecer_historico(
-        "2026",
-        {"classificacao_por_rodada": historico_salvo, "partidas": pendentes},
-        [{"sigla": "PAL", "pontos": 21}],
-        rodada_atual=7,
-        partidas=pendentes,
-    )
-
-    assert chamadas == [5, 6]
-    assert historico["5"][0]["pontos"] == 15
-    assert historico["6"][0]["pontos"] == 18
-    assert desatualizado is True
-
-
-@pytest.mark.parametrize("agenda_disponivel", [False, True])
-def test_atualizar_so_substitui_a_temporada_quando_a_agenda_esta_disponivel(monkeypatch, tmp_path, agenda_disponivel):
-    destino = tmp_path / "brasileirao.json"
-    classificacao = [
-        {
-            "posicao": 1,
-            "time": "Palmeiras",
-            "sigla": "PAL",
-            "estado": "SP",
-            "cor": "#006437",
-            "escudo": "",
-            "jogos": 1,
-            "vitorias": 1,
-            "empates": 0,
-            "derrotas": 0,
-            "gols_pro": 1,
-            "gols_contra": 0,
-            "saldo": 1,
-            "pontos": 3,
-            "aproveitamento": 100.0,
-        }
-    ]
-    classificacao.append({**classificacao[0], "posicao": 2, "time": "Flamengo", "sigla": "FLA"})
-    artilharia = [{"jogador": "Jogador", "time": "Palmeiras", "sigla": "PAL", "posicao": "Atacante", "gols": 1}]
-    destino.write_text(
-        json.dumps(
-            {
-                "info": {"temporada": "2025", "rodada_atual": 38},
-                "partidas": [{"id": 1, "rodada": 38, "mandante": "FLA", "visitante": "BOT"}],
-                "classificacao_por_rodada": {"38": [{"sigla": "FLA", "pontos": 80}]},
-            }
-        ),
-        encoding="utf-8",
-    )
-    monkeypatch.setattr(atualizar_dados, "buscar_classificacao_cbf", lambda _: classificacao)
-    monkeypatch.setattr(atualizar_dados, "buscar_artilharia_cbf", lambda _: artilharia)
-
-    if not agenda_disponivel:
-        anterior = destino.read_bytes()
-        with pytest.raises(ValueError, match="Agenda da temporada 2026"):
-            atualizar_dados.atualizar("2026", destino=destino)
-        assert destino.read_bytes() == anterior
-        return
-
-    partidas = [
-        {
-            "id": 2,
-            "rodada": 1,
-            "inicio_em": "2026-01-28T19:00:00Z",
-            "status": "encerrada",
-            "mandante": "PAL",
-            "visitante": "FLA",
-            "placar": {"mandante": 1, "visitante": 0},
-        }
-    ]
-    monkeypatch.setattr(atualizar_dados, "buscar_partidas_ge", lambda _: partidas)
-    atualizar_dados.atualizar("2026", destino=destino)
-
-    dados = json.loads(destino.read_text(encoding="utf-8"))
-    assert dados["partidas"] == partidas
-    assert dados["info"]["temporada"] == "2026"
-    assert dados["info"]["rodada_atual"] == 1
-    assert dados["classificacao_por_rodada"] == {"1": classificacao}
-
-
 @pytest.mark.parametrize("regressao", ["vazia", "truncada", "sem_placar_confirmado"])
 def test_enriquecimento_preserva_agenda_em_caso_de_regressao(monkeypatch, regressao):
     jogo = {"id": 1, "rodada": 1, "mandante": "PAL", "visitante": "FLA", "status": "encerrada"}
@@ -773,3 +605,197 @@ def test_sem_arquivo_usa_a_temporada_do_calendario(fontes, monkeypatch):
     atualizar_dados.atualizar(destino=fontes["destino"])
 
     assert set(fontes["temporadas"]) == {"2027"}
+
+
+@pytest.fixture
+def virada(monkeypatch, tmp_path):
+    """2026 encerrada no arquivo ativo e o calendario de 2027 publicado somente pelo ge."""
+    calendario = fabricar_temporada("2027", rodadas=0, horario_definido=False)["partidas"]
+    estado = {
+        "destino": gravar_site(tmp_path, fabricar_temporada("2026")),
+        "arquivo": tmp_path / "arquivo" / "2026.json",
+        "calendario": calendario,
+    }
+
+    def buscar_partidas_ge(temporada):
+        if temporada != "2027":
+            return fabricar_temporada("2026")["partidas"]
+        if isinstance(estado["calendario"], Exception):
+            raise estado["calendario"]
+        return json.loads(json.dumps(estado["calendario"]))
+
+    def fonte_da_tabela(bloco):
+        def buscar(temporada):
+            if temporada != "2026":
+                raise ValueError("pagina sem tabela")
+            return fabricar_temporada("2026")[bloco]
+
+        return buscar
+
+    monkeypatch.setattr(atualizar_dados, "buscar_partidas_ge", buscar_partidas_ge)
+    monkeypatch.setattr(atualizar_dados, "buscar_classificacao_cbf", fonte_da_tabela("classificacao"))
+    monkeypatch.setattr(atualizar_dados, "buscar_artilharia_cbf", fonte_da_tabela("artilharia"))
+    return estado
+
+
+def _ler(caminho):
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+def test_virada_arquiva_a_encerrada_e_ativa_o_novo_calendario(virada):
+    antes = _ler(virada["destino"])
+
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+
+    nova, arquivada = _ler(virada["destino"]), _ler(virada["arquivo"])
+    assert arquivada == antes
+    assert nova["info"]["temporada"] == "2027"
+    assert nova["info"]["rodada_atual"] == 1
+    assert (nova["info"]["lider"], nova["info"]["artilheiro"]) == (None, None)
+    assert {clube["sigla"] for clube in nova["classificacao"]} == set(CLUBES_2027)
+    assert len(nova["partidas"]) == 380
+    assert nova["artilharia"] == []
+
+
+def test_pre_temporada_sem_novidade_nao_regrava_o_arquivo(virada):
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+    anterior = virada["destino"].read_bytes()
+
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+
+    assert virada["destino"].read_bytes() == anterior
+
+
+def test_pre_temporada_recebe_horario_confirmado_e_nao_volta_atras(virada):
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+    jogo = virada["calendario"][0]
+    data_base = dict(jogo)
+    jogo.pop("horario_definido")
+    jogo["inicio_em"] = "2027-01-28T23:30:00Z"
+
+    atualizar_dados.atualizar(destino=virada["destino"])
+    assert _ler(virada["destino"])["partidas"][-1]["rodada"] == 38
+    salvo = next(p for p in _ler(virada["destino"])["partidas"] if p["id"] == jogo["id"])
+    assert (salvo["inicio_em"], "horario_definido" in salvo) == ("2027-01-28T23:30:00Z", False)
+
+    virada["calendario"][0] = data_base
+    atualizar_dados.atualizar(destino=virada["destino"])
+    salvo = next(p for p in _ler(virada["destino"])["partidas"] if p["id"] == jogo["id"])
+    assert (salvo["inicio_em"], "horario_definido" in salvo) == ("2027-01-28T23:30:00Z", False)
+
+
+def test_calendario_ainda_nao_publicado_mantem_a_temporada_encerrada(virada):
+    virada["calendario"] = TemporadaIndisponivelError("ge ainda mostra 2026")
+    anterior = virada["destino"].read_bytes()
+
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+
+    assert _ler(virada["destino"])["info"]["temporada"] == "2026"
+    assert _ler(virada["destino"])["classificacao"] == json.loads(anterior)["classificacao"]
+    assert not virada["arquivo"].exists()
+
+
+def test_execucao_agendada_nao_procura_a_proxima_temporada(virada):
+    atualizar_dados.atualizar(destino=virada["destino"])
+
+    assert _ler(virada["destino"])["info"]["temporada"] == "2026"
+    assert not virada["arquivo"].exists()
+
+
+def _sem_um_jogo(calendario):
+    return calendario[:-1]
+
+
+def _confronto_repetido(calendario):
+    return [*calendario[:-1], {**calendario[0], "id": 9999, "rodada": 38}]
+
+
+def _rodada_desigual(calendario):
+    return [{**calendario[0], "rodada": 2}, *calendario[1:]]
+
+
+@pytest.mark.parametrize("estragar", [_sem_um_jogo, _confronto_repetido, _rodada_desigual])
+def test_calendario_incompleto_nao_troca_a_temporada(virada, estragar):
+    virada["calendario"] = estragar(virada["calendario"])
+    anterior = virada["destino"].read_bytes()
+
+    with pytest.raises(ValueError, match="Calendario incompleto"):
+        atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+
+    assert virada["destino"].read_bytes() == anterior
+    assert not virada["arquivo"].exists()
+
+
+def test_clube_fora_do_cadastro_nao_troca_a_temporada(virada):
+    virada["calendario"] = ClubeDesconhecidoError("Clube fora do cadastro: 'Operário'")
+    anterior = virada["destino"].read_bytes()
+
+    with pytest.raises(ClubeDesconhecidoError):
+        atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+
+    assert virada["destino"].read_bytes() == anterior
+
+
+@pytest.mark.parametrize("ja_havia_arquivo", [False, True])
+def test_falha_ao_gravar_a_nova_temporada_desfaz_o_arquivo(virada, monkeypatch, ja_havia_arquivo):
+    if ja_havia_arquivo:
+        virada["arquivo"].parent.mkdir()
+        virada["arquivo"].write_text("versao anterior", encoding="utf-8")
+    anterior = virada["destino"].read_bytes()
+    escrever = atualizar_dados._escrever_json_atomico
+
+    def falhar_no_ativo(destino, dados):
+        if destino == virada["destino"]:
+            raise OSError("disco cheio")
+        escrever(destino, dados)
+
+    monkeypatch.setattr(atualizar_dados, "_escrever_json_atomico", falhar_no_ativo)
+
+    with pytest.raises(OSError, match="disco cheio"):
+        atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+
+    assert virada["destino"].read_bytes() == anterior
+    assert virada["arquivo"].exists() is ja_havia_arquivo
+    if ja_havia_arquivo:
+        assert virada["arquivo"].read_text(encoding="utf-8") == "versao anterior"
+
+
+@pytest.mark.parametrize("pedida", ["2025", "2028"])
+def test_temporada_que_nao_sucede_a_ativa_e_recusada(virada, pedida):
+    with pytest.raises(ValueError, match="recusada"):
+        atualizar_dados.atualizar(pedida, destino=virada["destino"])
+
+
+def test_temporada_em_curso_nao_pode_ser_trocada(virada, tmp_path):
+    destino = gravar_site(tmp_path / "em-curso", fabricar_temporada("2026", rodadas=37))
+    anterior = destino.read_bytes()
+
+    with pytest.raises(ValueError, match="ainda nao terminou"):
+        atualizar_dados.atualizar("2027", destino=destino)
+
+    assert destino.read_bytes() == anterior
+
+
+def test_primeiro_resultado_tira_o_painel_da_pre_temporada(virada, monkeypatch):
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+    inicio = fabricar_temporada("2027", rodadas=0, parciais=1)
+    virada["calendario"] = inicio["partidas"]
+    monkeypatch.setattr(atualizar_dados, "buscar_classificacao_cbf", lambda _: inicio["classificacao"])
+    monkeypatch.setattr(atualizar_dados, "buscar_artilharia_cbf", lambda _: [])
+
+    atualizar_dados.atualizar(destino=virada["destino"])
+
+    dados = _ler(virada["destino"])
+    assert dados["info"]["lider"] == inicio["classificacao"][0]["time"]
+    assert "classificacao_por_rodada" not in dados
+
+
+def test_jogo_iniciado_sem_tabela_publicada_mantem_o_arquivo(virada):
+    atualizar_dados.atualizar(destino=virada["destino"], procurar_proxima=True)
+    anterior = virada["destino"].read_bytes()
+    virada["calendario"][0].update(status="em_andamento", placar={"mandante": 0, "visitante": 0})
+
+    with pytest.raises(ValueError, match="nenhuma fonte publicou"):
+        atualizar_dados.atualizar(destino=virada["destino"])
+
+    assert virada["destino"].read_bytes() == anterior

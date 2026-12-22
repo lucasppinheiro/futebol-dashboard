@@ -5,16 +5,27 @@ import re
 import secrets
 import threading
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Any
 
-from flask import Flask, has_request_context, jsonify, render_template, request
+from flask import Flask, abort, jsonify, redirect, render_template, request
 from werkzeug.exceptions import HTTPException
 
 from dados_schema import DadosInvalidosError, validar_dados_dashboard
 from env_config import carregar_env_local
+from historico import acrescentar_historico
 from janela_jogos import prazo_resultado_pendente
 from normalizacao import normalizar_dados_dashboard
+from painel import (
+    BRASILIA,
+    data_extensa,
+    detalhe_da_temporada,
+    lista_em_texto,
+    montar_pagina,
+    montar_pagina_do_clube,
+    numero,
+    tinta_sobre,
+)
 from temporada import temporada_brasileirao_atual
 
 carregar_env_local()
@@ -91,6 +102,10 @@ def asset_url(path: str) -> str:
 app.jinja_env.globals["site_url"] = site_url
 app.jinja_env.globals["public_url"] = public_url
 app.jinja_env.globals["asset_url"] = asset_url
+app.jinja_env.filters["numero"] = numero
+app.jinja_env.filters["data_extensa"] = data_extensa
+app.jinja_env.filters["lista_em_texto"] = lista_em_texto
+app.jinja_env.filters["tinta_sobre"] = tinta_sobre
 
 _dados_cache: dict | None = None
 _dados_cache_chave: tuple[str, int] | None = None
@@ -100,6 +115,7 @@ _refresh_estado_lock = threading.Lock()
 _refresh_em_andamento = False
 _refresh_threads: set[threading.Thread] = set()
 _consultas_concluidas: dict[str, float] = {}
+_arquivo_cache: dict[tuple[str, int], dict[str, Any]] = {}
 
 
 def limpar_cache() -> None:
@@ -288,7 +304,7 @@ def _tentar_refresh_automatico(
     global _refresh_em_andamento
     thread: threading.Thread | None = None
     try:
-        temporada = temporada_brasileirao_atual()
+        temporada = temporada_brasileirao_atual(destino)
 
         def executar_refresh(destino_capturado: str, temporada_capturada: str) -> None:
             _refresh_em_backgroundo(destino_capturado, temporada_capturada, thread)
@@ -342,6 +358,7 @@ def carregar_dados(*, permitir_refresh: bool = True) -> dict[str, Any]:
 
             normalizar_dados_dashboard(data)
             validar_dados_dashboard(data)
+            acrescentar_historico(data)
             chave = (destino, arquivo_stat.st_mtime_ns)
             try:
                 chave_atual = (destino, os.stat(destino).st_mtime_ns)
@@ -358,7 +375,7 @@ def carregar_dados(*, permitir_refresh: bool = True) -> dict[str, Any]:
 
 
 def _is_api_request() -> bool:
-    return request.path.startswith("/api/")
+    return bool(re.match(r"/(\d{4}/)?api/", request.path))
 
 
 def _instante_atualizacao(dados: dict[str, Any] | None) -> datetime | None:
@@ -372,23 +389,11 @@ def _instante_atualizacao(dados: dict[str, Any] | None) -> datetime | None:
     return instante if instante.tzinfo is not None else instante.replace(tzinfo=timezone.utc)
 
 
-def formatar_atualizacao_dados(dados: dict[str, Any] | None = None) -> str:
-    atualizado_em = _instante_atualizacao(dados)
-    if atualizado_em is None:
-        try:
-            atualizado_em = datetime.fromtimestamp(os.path.getmtime(DATA_PATH), tz=timezone.utc)
-        except OSError:
-            return "data indisponível"
-
-    horario_brasilia = timezone(timedelta(hours=-3))
-    return atualizado_em.astimezone(horario_brasilia).strftime("%d/%m/%Y")
-
-
 def status_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
     atualizado_em = _instante_atualizacao(dados)
     prazo = prazo_resultado_pendente(dados)
     return {
-        "atualizado_em": atualizado_em.astimezone(timezone(timedelta(hours=-3))) if atualizado_em else None,
+        "atualizado_em": atualizado_em.astimezone(BRASILIA) if atualizado_em else None,
         "prazo_resultado_ms": round(prazo.timestamp() * 1000) if prazo else None,
         "resultado_atrasado": prazo is not None and time.time() >= prazo.timestamp(),
         "desatualizados": dados_dashboard_desatualizados(dados),
@@ -397,377 +402,183 @@ def status_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-_MESES_CURTOS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
-_STATUS_PARTIDA_LABEL = {
-    "agendada": "Agendado",
-    "em_andamento": "Em andamento",
-    "intervalo": "Intervalo",
-    "encerrada": "Encerrado",
-    "adiada": "Adiado",
-    "suspensa": "Suspenso",
-    "cancelada": "Cancelado",
-}
-
-
-def _instante_partida(partida: dict[str, Any]) -> datetime:
-    valor = str(partida.get("inicio_em") or "")
+def carregar_arquivadas() -> list[dict[str, Any]]:
+    """Le as temporadas encerradas de data/arquivo, da mais recente para a mais antiga."""
+    diretorio = os.path.join(os.path.dirname(_caminho_dados()), "arquivo")
     try:
-        instante = datetime.fromisoformat(valor.replace("Z", "+00:00"))
-    except ValueError:
-        return datetime.max.replace(tzinfo=timezone.utc)
-    if instante.tzinfo is None:
-        instante = instante.replace(tzinfo=timezone.utc)
-    return instante
+        nomes = sorted((nome for nome in os.listdir(diretorio) if re.fullmatch(r"\d{4}\.json", nome)), reverse=True)
+    except FileNotFoundError:
+        return []
+
+    arquivadas = []
+    for nome in nomes:
+        caminho = os.path.join(diretorio, nome)
+        chave = (caminho, os.stat(caminho).st_mtime_ns)
+        dados = _arquivo_cache.get(chave)
+        if dados is None:
+            with open(caminho, encoding="utf-8") as arquivo:
+                dados = normalizar_dados_dashboard(json.load(arquivo))
+            validar_dados_dashboard(dados)
+            acrescentar_historico(dados)
+            _arquivo_cache[chave] = dados
+        arquivadas.append(dados)
+    return arquivadas
 
 
-def _partida_para_exibicao(partida: dict[str, Any], times_por_sigla: dict[str, dict]) -> dict[str, Any]:
-    instante_local = _instante_partida(partida).astimezone(timezone(timedelta(hours=-3)))
-    return {
-        **partida,
-        "mandante_time": times_por_sigla.get(partida.get("mandante"), {"time": partida.get("mandante"), "escudo": ""}),
-        "visitante_time": times_por_sigla.get(
-            partida.get("visitante"), {"time": partida.get("visitante"), "escudo": ""}
-        ),
-        "data_curta": f"{instante_local.day:02d} {_MESES_CURTOS[instante_local.month - 1]}",
-        "hora": instante_local.strftime("%H:%M"),
-        "status_label": _STATUS_PARTIDA_LABEL.get(str(partida.get("status")), "A confirmar"),
-    }
+def carregar_temporadas(*, permitir_refresh: bool = True) -> list[dict[str, Any]]:
+    """Devolve a temporada ativa seguida das arquivadas."""
+    ativa = carregar_dados(permitir_refresh=permitir_refresh)
+    ano_ativo = ativa["info"]["temporada"]
+    return [ativa, *(dados for dados in carregar_arquivadas() if dados["info"]["temporada"] != ano_ativo)]
 
 
-def _rodada_inicial(dados: dict[str, Any]) -> int:
-    atual = int(dados["info"]["rodada_atual"])
-    total = int(dados["info"]["rodadas_total"])
-    if not has_request_context():
-        return atual
-    try:
-        solicitada = int(request.args.get("rodada", atual))
-    except (TypeError, ValueError):
-        return atual
-    return solicitada if 1 <= solicitada <= total else atual
+def _ano(dados: dict[str, Any]) -> str:
+    return str(dados["info"]["temporada"])
 
 
-def _classificacao_da_rodada(dados: dict[str, Any], rodada: int) -> list[dict[str, Any]] | None:
-    historico = dados.get("classificacao_por_rodada")
-    if isinstance(historico, dict):
-        classificacao = historico.get(str(rodada)) or historico.get(rodada)
-        if isinstance(classificacao, list) and classificacao:
-            return classificacao
-    if rodada == int(dados["info"]["rodada_atual"]):
-        return dados["classificacao"]
-    return None
+def _campanha_do_clube(dados: dict[str, Any], sigla: str) -> dict[str, Any] | None:
+    return next((clube for clube in dados["classificacao"] if clube["sigla"] == sigla), None)
 
 
-def _calcular_leituras_campeonato(dados: dict[str, Any]) -> dict[str, Any]:
-    """Deriva os gráficos somente de placares finais já validados no snapshot."""
-    classificacao = dados["classificacao"]
-    clubes = {time["sigla"]: time for time in classificacao}
-    ordem = {time["sigla"]: indice for indice, time in enumerate(classificacao)}
-    mandos = {
-        sigla: {
-            "time": time["time"],
-            "sigla": sigla,
-            "jogos_casa": 0,
-            "pontos_casa": 0,
-            "jogos_fora": 0,
-            "pontos_fora": 0,
-        }
-        for sigla, time in clubes.items()
-    }
-    resultados = {sigla: [] for sigla in clubes}
-    rodadas: dict[int, dict[str, int]] = {}
-    encerradas: list[dict[str, Any]] = []
-
-    for partida in dados.get("partidas", []):
-        if not isinstance(partida, dict) or partida.get("status") != "encerrada":
-            continue
-        mandante = partida.get("mandante")
-        visitante = partida.get("visitante")
-        placar = partida.get("placar") or {}
-        gols_mandante = placar.get("mandante")
-        gols_visitante = placar.get("visitante")
-        if (
-            mandante not in clubes
-            or visitante not in clubes
-            or not isinstance(gols_mandante, int)
-            or isinstance(gols_mandante, bool)
-            or not isinstance(gols_visitante, int)
-            or isinstance(gols_visitante, bool)
-            or gols_mandante < 0
-            or gols_visitante < 0
-        ):
-            continue
-        encerradas.append(partida)
-
-    encerradas.sort(key=lambda partida: (_instante_partida(partida), int(partida.get("id") or 0)))
-    for partida in encerradas:
-        mandante = partida["mandante"]
-        visitante = partida["visitante"]
-        gols_mandante = partida["placar"]["mandante"]
-        gols_visitante = partida["placar"]["visitante"]
-        rodada = int(partida["rodada"])
-        resumo_rodada = rodadas.setdefault(rodada, {"gols": 0, "jogos": 0})
-        resumo_rodada["gols"] += gols_mandante + gols_visitante
-        resumo_rodada["jogos"] += 1
-
-        mandos[mandante]["jogos_casa"] += 1
-        mandos[visitante]["jogos_fora"] += 1
-        if gols_mandante > gols_visitante:
-            mandos[mandante]["pontos_casa"] += 3
-            resultado_mandante, resultado_visitante = "V", "D"
-        elif gols_mandante < gols_visitante:
-            mandos[visitante]["pontos_fora"] += 3
-            resultado_mandante, resultado_visitante = "D", "V"
-        else:
-            mandos[mandante]["pontos_casa"] += 1
-            mandos[visitante]["pontos_fora"] += 1
-            resultado_mandante = resultado_visitante = "E"
-        resultados[mandante].append(resultado_mandante)
-        resultados[visitante].append(resultado_visitante)
-
-    def percentual(pontos: int, jogos: int) -> float | None:
-        return round(pontos / (jogos * 3) * 100, 1) if jogos else None
-
-    leitura_mandos = []
-    leitura_forma = []
-    for sigla, resumo in mandos.items():
-        if resumo["jogos_casa"] or resumo["jogos_fora"]:
-            leitura_mandos.append(
-                {
-                    **resumo,
-                    "aproveitamento_casa": percentual(resumo["pontos_casa"], resumo["jogos_casa"]),
-                    "aproveitamento_fora": percentual(resumo["pontos_fora"], resumo["jogos_fora"]),
-                    "aproveitamento_total": percentual(
-                        resumo["pontos_casa"] + resumo["pontos_fora"],
-                        resumo["jogos_casa"] + resumo["jogos_fora"],
-                    ),
-                }
-            )
-        ultimos = resultados[sigla][-5:]
-        if ultimos:
-            pontos = sum(3 if resultado == "V" else 1 if resultado == "E" else 0 for resultado in ultimos)
-            leitura_forma.append(
-                {
-                    "time": clubes[sigla]["time"],
-                    "sigla": sigla,
-                    "pontos": pontos,
-                    "jogos": len(ultimos),
-                    "resultados": ultimos,
-                }
-            )
-
-    leitura_mandos.sort(
-        key=lambda item: (
-            -(item["aproveitamento_total"] or 0),
-            ordem[item["sigla"]],
-        )
-    )
-    melhores_casa = sorted(
-        leitura_mandos,
-        key=lambda item: (
-            -(item["aproveitamento_casa"] if item["aproveitamento_casa"] is not None else -1),
-            ordem[item["sigla"]],
-        ),
-    )[:5]
-    melhores_fora = sorted(
-        leitura_mandos,
-        key=lambda item: (
-            -(item["aproveitamento_fora"] if item["aproveitamento_fora"] is not None else -1),
-            ordem[item["sigla"]],
-        ),
-    )[:5]
-    leitura_forma.sort(key=lambda item: (-item["pontos"], -item["jogos"], ordem[item["sigla"]]))
-    gols_por_rodada = [
-        {
-            "rodada": rodada,
-            "gols": resumo["gols"],
-            "jogos": resumo["jogos"],
-            "completa": resumo["jogos"] == 10,
-        }
-        for rodada, resumo in sorted(rodadas.items())
-    ]
-
-    jogos_esperados = sum(int(time.get("jogos") or 0) for time in classificacao)
-    gols_esperados = sum(int(time.get("gols_pro") or 0) for time in classificacao)
-    gols_calculados = sum(item["gols"] for item in gols_por_rodada)
-    consistente = bool(encerradas) and jogos_esperados == len(encerradas) * 2 and gols_esperados == gols_calculados
-    return {
-        "disponivel": bool(encerradas),
-        "desatualizado": bool(dados.get("agenda_desatualizada")) or (bool(encerradas) and not consistente),
-        "consistente_com_classificacao": consistente,
-        "partidas_encerradas": len(encerradas),
-        "mandos": leitura_mandos,
-        "melhores_casa": melhores_casa,
-        "melhores_fora": melhores_fora,
-        "forma": leitura_forma,
-        "gols_por_rodada": gols_por_rodada,
-    }
+def raiz_da_temporada(dados: dict[str, Any], temporadas: list[dict[str, Any]]) -> str:
+    """A temporada ativa fica na raiz do site; as arquivadas, sob o proprio ano."""
+    return "" if _ano(dados) == _ano(temporadas[0]) else f"{_ano(dados)}/"
 
 
-def _contexto_time(
-    dados: dict[str, Any], time_selecionado: dict[str, Any], *, agora: datetime | None = None
+def _contexto_base(
+    dados: dict[str, Any], temporadas: list[dict[str, Any]], *, sigla: str | None = None
 ) -> dict[str, Any]:
-    sigla = time_selecionado["sigla"]
-    times_por_sigla = {time["sigla"]: time for time in dados["classificacao"]}
-    partidas = [
-        partida for partida in dados.get("partidas", []) if sigla in {partida.get("mandante"), partida.get("visitante")}
-    ]
-    partidas.sort(key=_instante_partida)
-    encerradas = [partida for partida in partidas if partida.get("status") == "encerrada"]
-    agora = agora or datetime.now(timezone.utc)
-    proxima = next(
-        (partida for partida in partidas if partida.get("status") == "agendada" and _instante_partida(partida) > agora),
-        None,
-    )
-    ultimas_partidas = []
-    for partida in reversed(encerradas[-5:]):
-        em_casa = partida["mandante"] == sigla
-        gols_time = partida["placar"]["mandante" if em_casa else "visitante"]
-        gols_rival = partida["placar"]["visitante" if em_casa else "mandante"]
-        jogo = _partida_para_exibicao(partida, times_por_sigla)
-        ultimas_partidas.append(
+    raiz = raiz_da_temporada(dados, temporadas)
+    seletor = []
+    for opcao in temporadas:
+        # Trocar de temporada mantem o clube aberto quando ele disputou a outra.
+        mesmo_clube = f"time/{sigla}/" if sigla and _campanha_do_clube(opcao, sigla) else ""
+        seletor.append(
             {
-                **jogo,
-                "adversario": jogo["visitante_time" if em_casa else "mandante_time"],
-                "mando": "Em casa" if em_casa else "Fora de casa",
-                "placar_clube": f"{gols_time} × {gols_rival}",
-                "resultado": "V" if gols_time > gols_rival else "E" if gols_time == gols_rival else "D",
+                "ano": _ano(opcao),
+                "detalhe": detalhe_da_temporada(opcao),
+                "atual": opcao is dados,
+                "url": site_url(raiz_da_temporada(opcao, temporadas) + mesmo_clube),
             }
         )
-
-    classificacao = dados["classificacao"]
-
-    def media(campo: str) -> float:
-        return round(sum(float(time[campo]) for time in classificacao) / len(classificacao), 1)
-
-    medias_liga = {
-        "pontos": media("pontos"),
-        "gols_pro": media("gols_pro"),
-        "gols_contra": media("gols_contra"),
-        "aproveitamento": media("aproveitamento"),
-    }
-    benchmarks = []
-    for campo, rotulo, sufixo in (
-        ("pontos", "Pontos", ""),
-        ("gols_pro", "Gols pró", ""),
-        ("aproveitamento", "Aproveitamento", "%"),
-    ):
-        valor = float(time_selecionado[campo])
-        media_liga = float(medias_liga[campo])
-        escala = max(valor, media_liga, 1.0)
-        benchmarks.append(
-            {
-                "rotulo": rotulo,
-                "valor": f"{time_selecionado[campo]}{sufixo}",
-                "media": f"{medias_liga[campo]:g}{sufixo}",
-                "largura": round((valor / escala) * 100, 1),
-                "media_largura": round((media_liga / escala) * 100, 1),
-            }
-        )
-    return {
-        "ultimas_partidas": ultimas_partidas,
-        "ultimo_jogo": ultimas_partidas[0] if ultimas_partidas else None,
-        "proximo_jogo": _partida_para_exibicao(proxima, times_por_sigla) if proxima else None,
-        "medias_liga": medias_liga,
-        "benchmarks": benchmarks,
-    }
-
-
-def _destaques_classificacao(classificacao: list[dict[str, Any]]) -> dict[str, Any]:
-    if not classificacao:
-        return {"melhores_ataques": set(), "melhores_defesas": set()}
-
-    gols_pro = max(clube["gols_pro"] for clube in classificacao)
-    gols_contra = min(clube["gols_contra"] for clube in classificacao)
-    return {
-        "melhores_ataques": {clube["sigla"] for clube in classificacao if clube["gols_pro"] == gols_pro},
-        "melhores_defesas": {clube["sigla"] for clube in classificacao if clube["gols_contra"] == gols_contra},
-    }
-
-
-def _contexto_dados(dados: dict[str, Any]) -> dict[str, Any]:
-    times_por_sigla = {time["sigla"]: time for time in dados["classificacao"]}
-    rodada_inicial = _rodada_inicial(dados)
-    classificacao_inicial = dados["classificacao"]
-    partidas_rodada = [
-        _partida_para_exibicao(partida, times_por_sigla)
-        for partida in dados.get("partidas", [])
-        if partida.get("rodada") == rodada_inicial
-    ]
     return {
         "dados": dados,
-        "atualizado_em": formatar_atualizacao_dados(dados),
+        "temporada": _ano(dados),
+        "raiz": raiz,
+        "temporadas": seletor,
         "dados_status": status_dados_dashboard(dados),
-        "times_por_sigla": times_por_sigla,
-        "rodada_inicial": rodada_inicial,
-        "classificacao_inicial": classificacao_inicial,
-        "classificacao_disponivel": True,
-        "partidas_rodada": partidas_rodada,
-        "leituras_campeonato": _calcular_leituras_campeonato(dados),
-        "destaques_classificacao": _destaques_classificacao(classificacao_inicial),
     }
+
+
+def renderizar_inicio(dados: dict[str, Any], temporadas: list[dict[str, Any]], rodada: int | None = None) -> str:
+    anterior = next((opcao for opcao in temporadas if int(_ano(opcao)) == int(_ano(dados)) - 1), None)
+    anteriores = {clube["sigla"] for clube in anterior["classificacao"]} if anterior else set()
+    return render_template(
+        "index.html",
+        **_contexto_base(dados, temporadas),
+        **montar_pagina(dados, rodada),
+        promovidos=[clube["time"] for clube in dados["classificacao"] if anterior and clube["sigla"] not in anteriores],
+        anterior={"ano": _ano(anterior), "url": site_url(raiz_da_temporada(anterior, temporadas))}
+        if anterior
+        else None,
+    )
+
+
+def renderizar_clube(dados: dict[str, Any], temporadas: list[dict[str, Any]], sigla: str) -> str:
+    outras_campanhas = [
+        {
+            "ano": _ano(opcao),
+            "clube": _campanha_do_clube(opcao, sigla),
+            "encerrada": opcao["info"]["campeonato_finalizado"],
+            "url": site_url(f"{raiz_da_temporada(opcao, temporadas)}time/{sigla}/"),
+        }
+        for opcao in temporadas
+        if opcao is not dados and _campanha_do_clube(opcao, sigla) and opcao["info"]["lider"]
+    ]
+    return render_template(
+        "clube.html",
+        **_contexto_base(dados, temporadas, sigla=sigla),
+        **montar_pagina_do_clube(dados, sigla, datetime.now(timezone.utc)),
+        outras_campanhas=outras_campanhas,
+    )
+
+
+def renderizar_404(temporadas: list[dict[str, Any]]) -> str:
+    contexto = _contexto_base(temporadas[0], temporadas) if temporadas else {"temporadas": [], "raiz": ""}
+    return render_template("404.html", **contexto)
+
+
+def renderizar_redirecionamento(destino: str) -> str:
+    return render_template("redirecionamento.html", destino=destino)
+
+
+def redirecionamentos_de_clubes(temporadas: list[dict[str, Any]]) -> dict[str, str]:
+    """Clubes fora da temporada ativa levam a campanha arquivada mais recente."""
+    ativos = {clube["sigla"] for clube in temporadas[0]["classificacao"]}
+    destinos: dict[str, str] = {}
+    for dados in temporadas[1:]:
+        for clube in dados["classificacao"]:
+            if clube["sigla"] not in ativos:
+                destinos.setdefault(clube["sigla"], f"{_ano(dados)}/time/{clube['sigla']}/")
+    return destinos
+
+
+def _temporada_arquivada(ano: int, temporadas: list[dict[str, Any]]) -> dict[str, Any]:
+    dados = next((opcao for opcao in temporadas[1:] if _ano(opcao) == str(ano)), None)
+    return dados if dados is not None else abort(404)
 
 
 @app.route("/")
 def index():
-    dados = carregar_dados()
-    return render_template("index.html", **_contexto_dados(dados))
+    temporadas = carregar_temporadas()
+    return renderizar_inicio(temporadas[0], temporadas, request.args.get("rodada", type=int))
 
 
-@app.route("/prototipos/header/")
-@app.route("/prototipos/header")
-def prototipos_header():
-    dados = carregar_dados()
-    return render_template("prototipos-header.html", **_contexto_dados(dados))
-
-
-@app.route("/prototipos/header/editorial/")
-@app.route("/prototipos/header/editorial")
-def prototipo_header_editorial():
-    dados = carregar_dados()
-    return render_template("prototipo-header-editorial.html", **_contexto_dados(dados), full_width=True)
-
-
-@app.route("/prototipos/header/editorial-v2/")
-@app.route("/prototipos/header/editorial-v2")
-def prototipo_header_editorial_v2():
-    dados = carregar_dados()
-    return render_template("prototipo-header-editorial-v2.html", **_contexto_dados(dados), full_width=True)
+@app.route("/<int:ano>/")
+def inicio_arquivado(ano: int):
+    temporadas = carregar_temporadas()
+    if str(ano) == _ano(temporadas[0]):
+        return redirect(site_url())
+    dados = _temporada_arquivada(ano, temporadas)
+    return renderizar_inicio(dados, temporadas, request.args.get("rodada", type=int))
 
 
 @app.route("/time/<sigla>/")
-@app.route("/time/<sigla>")
 def detalhe_time(sigla: str):
-    dados = carregar_dados()
-    sigla_upper = sigla.upper()
-    time = next((t for t in dados["classificacao"] if t["sigla"] == sigla_upper), None)
-    if not time:
-        return render_template("404.html", dados=dados), 404
-    artilheiros_time = [j for j in dados["artilharia"] if j["sigla"] == sigla_upper]
-    return render_template(
-        "time.html",
-        time=time,
-        artilheiros=artilheiros_time,
-        **_contexto_dados(dados),
-        **_contexto_time(dados, time),
-    )
+    temporadas = carregar_temporadas()
+    sigla = sigla.upper()
+    if _campanha_do_clube(temporadas[0], sigla):
+        return renderizar_clube(temporadas[0], temporadas, sigla)
+    destino = redirecionamentos_de_clubes(temporadas).get(sigla)
+    return redirect(site_url(destino)) if destino else abort(404)
 
 
-@app.route("/api/classificacao")
-def api_classificacao():
-    dados = carregar_dados()
-    return jsonify(dados["classificacao"])
+@app.route("/<int:ano>/time/<sigla>/")
+def detalhe_time_arquivado(ano: int, sigla: str):
+    temporadas = carregar_temporadas()
+    dados = _temporada_arquivada(ano, temporadas)
+    if not _campanha_do_clube(dados, sigla.upper()):
+        abort(404)
+    return renderizar_clube(dados, temporadas, sigla.upper())
 
 
-@app.route("/api/artilharia")
-def api_artilharia():
-    dados = carregar_dados()
-    return jsonify(dados["artilharia"])
+# Recurso da API e o bloco correspondente do documento da temporada.
+RECURSOS_API = {
+    "classificacao": "classificacao",
+    "classificacoes": "classificacao_por_rodada",
+    "artilharia": "artilharia",
+    "partidas": "partidas",
+}
 
 
-@app.route("/api/partidas")
-def api_partidas():
-    dados = carregar_dados()
-    return jsonify(dados["partidas"])
+@app.route("/api/<any(classificacao, classificacoes, artilharia, partidas):recurso>")
+def api_recurso(recurso: str):
+    return jsonify(carregar_dados()[RECURSOS_API[recurso]])
+
+
+@app.route("/<int:ano>/api/<any(classificacao, classificacoes, artilharia, partidas):recurso>")
+def api_recurso_arquivado(ano: int, recurso: str):
+    return jsonify(_temporada_arquivada(ano, carregar_temporadas())[RECURSOS_API[recurso]])
 
 
 @app.route("/api/atualizar", methods=["POST"])
@@ -784,7 +595,7 @@ def api_atualizar():
 
     try:
         destino = _caminho_dados()
-        temporada = temporada_brasileirao_atual()
+        temporada = temporada_brasileirao_atual(destino)
         _executar_refresh(destino, temporada)
         return jsonify({"status": "ok", "mensagem": "Dados atualizados com sucesso"})
     except (OSError, ConnectionError, ValueError) as e:
@@ -818,7 +629,7 @@ def api_health():
         status["dados_refresh_necessario"] = True
         status["fonte"] = None
     status["refresh_automatico"] = _refresh_automatico_disponivel()
-    status["temporada_padrao"] = temporada_brasileirao_atual()
+    status["temporada_padrao"] = temporada_brasileirao_atual(_caminho_dados())
     return jsonify(status)
 
 
@@ -828,10 +639,10 @@ def pagina_nao_encontrada(_erro):
         return jsonify({"erro": "Recurso nao encontrado", "codigo": "NAO_ENCONTRADO"}), 404
 
     try:
-        dados = carregar_dados()
+        temporadas = carregar_temporadas()
     except (FileNotFoundError, json.JSONDecodeError, DadosInvalidosError, KeyError):
-        dados = None
-    return render_template("404.html", dados=dados), 404
+        temporadas = []
+    return renderizar_404(temporadas), 404
 
 
 @app.errorhandler(FileNotFoundError)

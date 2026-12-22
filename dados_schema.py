@@ -142,8 +142,8 @@ def _validar_classificacao(classificacao: Any) -> list[dict[str, Any]]:
 
 
 def _validar_artilharia(artilharia: Any) -> list[dict[str, Any]]:
-    if not isinstance(artilharia, list) or not artilharia:
-        raise DadosInvalidosError("artilharia deve ser uma lista nao vazia")
+    if not isinstance(artilharia, list):
+        raise DadosInvalidosError("artilharia deve ser uma lista")
 
     campos = ("jogador", "time", "sigla", "posicao", "gols")
     gols_anteriores: int | None = None
@@ -163,35 +163,6 @@ def _validar_artilharia(artilharia: Any) -> list[dict[str, Any]]:
         gols_anteriores = gols
 
     return artilharia
-
-
-def _validar_classificacao_por_rodada(
-    historico: Any,
-    classificacao_atual: list[dict[str, Any]],
-    rodadas_total: int,
-) -> dict[str, list[dict[str, Any]]]:
-    if not isinstance(historico, dict):
-        raise DadosInvalidosError("classificacao_por_rodada deve ser objeto")
-
-    siglas_atuais = {time["sigla"].upper() for time in classificacao_atual}
-    for chave, classificacao in historico.items():
-        try:
-            rodada = int(chave)
-        except (TypeError, ValueError) as exc:
-            raise DadosInvalidosError(f"classificacao_por_rodada: rodada invalida '{chave}'") from exc
-        if isinstance(chave, bool) or str(rodada) != str(chave) or not 1 <= rodada <= rodadas_total:
-            raise DadosInvalidosError(f"classificacao_por_rodada: rodada deve estar entre 1 e {rodadas_total}")
-        try:
-            classificacao_validada = _validar_classificacao(classificacao)
-        except DadosInvalidosError as exc:
-            raise DadosInvalidosError(f"classificacao_por_rodada[{rodada}]: {exc}") from exc
-        siglas_historicas = {time["sigla"].upper() for time in classificacao_validada}
-        if siglas_historicas != siglas_atuais:
-            raise DadosInvalidosError(
-                f"classificacao_por_rodada[{rodada}] deve conter os mesmos clubes da classificacao atual"
-            )
-
-    return historico
 
 
 def _validar_partidas(
@@ -230,6 +201,9 @@ def _validar_partidas(
             raise DadosInvalidosError(f"{contexto}: inicio_em deve ser ISO 8601") from exc
         if instante.tzinfo is None:
             raise DadosInvalidosError(f"{contexto}: inicio_em deve incluir fuso horario")
+
+        if not isinstance(partida.get("horario_definido", True), bool):
+            raise DadosInvalidosError(f"{contexto}: horario_definido deve ser booleano")
 
         status = _validar_str_nao_vazia(partida, "status", contexto)
         if status not in _STATUS_PARTIDAS:
@@ -278,8 +252,6 @@ def _validar_info(info: Any, classificacao: list[dict[str, Any]], artilharia: li
 
     _validar_str_nao_vazia(info, "campeonato", "info")
     _validar_str_nao_vazia(info, "temporada", "info")
-    _validar_str_nao_vazia(info, "lider", "info")
-    _validar_str_nao_vazia(info, "artilheiro", "info")
     _validar_int_nao_negativo(info, "times_total", "info")
     rodadas_total = _validar_int_nao_negativo(info, "rodadas_total", "info")
     rodada_atual = _validar_int_nao_negativo(info, "rodada_atual", "info")
@@ -307,13 +279,14 @@ def _validar_info(info: Any, classificacao: list[dict[str, Any]], artilharia: li
     if jogos_minimos is not None and jogos_maximos is not None and jogos_minimos > jogos_maximos:
         raise DadosInvalidosError("info.jogos_minimos nao pode ser maior que jogos_maximos")
 
-    lider = classificacao[0]
-    artilheiro_top = artilharia[0]
     if info["times_total"] != len(classificacao):
         raise DadosInvalidosError("info.times_total inconsistente com classificacao")
-    if info["lider"] != lider["time"] or info["lider_pontos"] != lider["pontos"]:
+    houve_jogos = any(time["jogos"] for time in classificacao)
+    lider = (classificacao[0]["time"], classificacao[0]["pontos"]) if houve_jogos else (None, 0)
+    if (info["lider"], info["lider_pontos"]) != lider:
         raise DadosInvalidosError("info do lider inconsistente com classificacao")
-    if info["artilheiro"] != artilheiro_top["jogador"] or info["artilheiro_gols"] != artilheiro_top["gols"]:
+    artilheiro = (artilharia[0]["jogador"], artilharia[0]["gols"]) if artilharia else (None, 0)
+    if (info["artilheiro"], info["artilheiro_gols"]) != artilheiro:
         raise DadosInvalidosError("info do artilheiro inconsistente com artilharia")
 
     return info
@@ -336,14 +309,7 @@ def validar_dados_dashboard(dados: Any) -> dict[str, Any]:
     info = _validar_info(dados["info"], classificacao, artilharia)
     if "partidas" in dados:
         _validar_partidas(dados["partidas"], classificacao, info["rodadas_total"])
-    if "classificacao_por_rodada" in dados:
-        _validar_classificacao_por_rodada(
-            dados["classificacao_por_rodada"],
-            classificacao,
-            info["rodadas_total"],
-        )
-
-    for campo in ("fonte", "dados_atualizados_em", "dados_verificados_em", "historico_atualizado_em"):
+    for campo in ("fonte", "dados_atualizados_em", "dados_verificados_em"):
         if campo in dados and (not isinstance(dados[campo], str) or not dados[campo].strip()):
             raise DadosInvalidosError(f"campo '{campo}' deve ser texto nao vazio")
 
@@ -354,10 +320,6 @@ def validar_dados_dashboard(dados: Any) -> dict[str, Any]:
     agenda_desatualizada = dados.get("agenda_desatualizada")
     if agenda_desatualizada is not None and not isinstance(agenda_desatualizada, bool):
         raise DadosInvalidosError("campo 'agenda_desatualizada' deve ser booleano")
-
-    historico_desatualizado = dados.get("historico_desatualizado")
-    if historico_desatualizado is not None and not isinstance(historico_desatualizado, bool):
-        raise DadosInvalidosError("campo 'historico_desatualizado' deve ser booleano")
 
     fontes = dados.get("fontes")
     if fontes is not None:

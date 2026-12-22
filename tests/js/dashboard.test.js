@@ -4,292 +4,262 @@ const path = require('path');
 
 const dashboardJs = fs.readFileSync(path.resolve(__dirname, '../../static/js/dashboard.js'), 'utf-8');
 
-function criarDOM(url = 'http://localhost/?rodada=2', prazoResultado = Date.now() + 60_000) {
-    const dom = new JSDOM(
-        `<!DOCTYPE html><html data-theme="light"><body>
-            <nav><a class="edition-nav-link" href="#classificacao">Tabela</a><a class="edition-nav-link" href="#rodada">Rodada</a><a class="edition-nav-link" href="#desempenho">Desempenho</a></nav>
-            <section id="classificacao">
-                <strong id="standings-heading"></strong><span id="standings-source"></span>
-                <p id="classificacao-unavailable" hidden></p>
-                <span class="classification-update"></span>
-                <p id="late-results-warning" hidden data-deadline="${prazoResultado}"></p>
-            </section>
-            <section id="rodada" data-current-round="1" data-total-rounds="3">
-                <button id="round-prev"></button><button id="round-next"></button>
-                <button id="round-trigger" aria-expanded="false"><span id="round-trigger-label"></span></button>
-                <div id="round-listbox" role="listbox" hidden>
-                    <button class="round-option" data-round="1" role="option"></button>
-                    <button class="round-option" data-round="2" role="option"></button>
-                    <button class="round-option" data-round="3" role="option"></button>
-                </div>
-                <strong id="round-heading"></strong><span id="round-count"></span><button id="round-favorites" class="filter-btn" aria-pressed="false" hidden>Meus clubes</button>
-                <button id="round-current" hidden></button><div id="round-track"></div><div id="round-empty" hidden><strong></strong><p></p></div><p id="round-announcement"></p>
-            </section>
-            <section id="desempenho"></section>
-            <label>Busca <input id="search-classificacao"></label>
-            <button class="filter-btn is-active" data-zona="todas" aria-pressed="true">Todas</button>
-            <button class="filter-btn" data-zona="libertadores" aria-pressed="false">G4</button>
-            <button class="filter-btn" data-zona="favoritos" aria-pressed="false">Favoritos</button>
-            <span id="classificacao-count"></span><p id="classificacao-empty" hidden></p>
-            <table id="tabela-classificacao"><thead><tr><th data-sort="pontos" tabindex="0">P</th></tr></thead><tbody>
-                <tr id="initial-row" data-time="Flamengo" data-sigla="FLA" data-zona="libertadores" data-pontos="54"><td><button class="favorite-toggle" data-favorite="FLA" aria-pressed="false"></button><button class="row-expand" aria-expanded="false"></button><div class="mobile-campaign" hidden></div></td></tr>
-                <tr data-time="Palmeiras" data-sigla="PAL" data-zona="neutra" data-pontos="53"><td><button class="favorite-toggle" data-favorite="PAL" aria-pressed="false"></button></td></tr>
-            </tbody></table>
-            <button id="cmp-quick-leaders"></button>
-            <select id="cmp-time1"><option value=""></option><option value="FLA">Flamengo</option><option value="PAL">Palmeiras</option></select>
-            <select id="cmp-time2"><option value=""></option><option value="FLA">Flamengo</option><option value="PAL">Palmeiras</option></select>
-            <div id="cmp-result"></div>
-        </body></html>`,
-        { runScripts: 'dangerously', pretendToBeVisual: true, url }
+const CLUBES = [
+    { sigla: 'FLA', time: 'Flamengo', posicao: 1, pontos: 54, vitorias: 16, gols_pro: 51, gols_contra: 21 },
+    { sigla: 'PAL', time: 'Palmeiras', posicao: 2, pontos: 53, vitorias: 16, gols_pro: 45, gols_contra: 20 },
+    { sigla: 'SAN', time: 'Santos', posicao: 3, pontos: 30, vitorias: 8, gols_pro: 45, gols_contra: 40 }
+].map((clube) => ({ ...clube, escudo: `/${clube.sigla}.png`, aproveitamento: clube.pontos / 0.81 }));
+
+const JOGOS = { 1: ['FLA SAN'], 2: ['PAL FLA', 'SAN GRE'], 3: ['SAN PAL'] };
+
+const opcoes = (selecionada) =>
+    CLUBES.map(
+        ({ sigla, time }) => `<option value="${sigla}"${sigla === selecionada ? ' selected' : ''}>${time}</option>`
     );
-    dom.window.dadosClassificacao = [
-        {
-            sigla: 'FLA',
-            time: 'Flamengo',
-            escudo: '/fla.png',
-            posicao: 1,
-            pontos: 54,
-            vitorias: 16,
-            gols_pro: 51,
-            gols_contra: 21,
-            saldo: 30,
-            aproveitamento: 69.2
-        },
-        {
-            sigla: 'PAL',
-            time: 'Palmeiras',
-            escudo: '/pal.png',
-            posicao: 2,
-            pontos: 53,
-            vitorias: 16,
-            gols_pro: 45,
-            gols_contra: 21,
-            saldo: 24,
-            aproveitamento: 68
-        }
-    ];
-    dom.window.dadosPartidas = [
-        {
-            id: 2,
-            rodada: 2,
-            inicio_em: '2026-05-02T20:00:00Z',
-            status: 'agendada',
-            mandante: 'FLA',
-            visitante: 'PAL',
-            placar: { mandante: null, visitante: null }
-        }
-    ];
+
+function abrir({ url = 'http://localhost/', prazo = Date.now() + 60_000, favoritos } = {}) {
+    const dom = new JSDOM(
+        `<!DOCTYPE html><body>
+            <details data-temporadas open><summary>2027</summary></details>
+            <nav class="menu"><a href="#rodada">Jogos</a><a href="#classificacao">Tabela</a></nav>
+            <div data-regua>${[1, 2, 3]
+                .map((n) => `<label><input type="radio" name="rodada" value="${n}" aria-label="Rodada ${n}"></label>`)
+                .join('')}</div>
+            <section id="rodada" data-rodadas data-rodada-atual="2">
+                <button data-so-favoritos aria-pressed="false" hidden>Meus clubes</button>
+                <button data-passo="-1"></button><button data-passo="1"></button>
+                ${Object.entries(JOGOS)
+                    .map(
+                        ([n, jogos]) =>
+                            `<div class="rodada" data-rodada="${n}">${jogos
+                                .map((clubes) => `<h3>Dia</h3><ul><li data-clubes="${clubes}"></li></ul>`)
+                                .join('')}</div>`
+                    )
+                    .join('')}
+                <p data-anuncio></p>
+            </section>
+            <section id="classificacao">
+                <p data-prazo="${prazo}" hidden></p>
+                <button data-filtro="todos" aria-pressed="true"></button>
+                <button data-filtro="libertadores" aria-pressed="false"></button>
+                <button data-filtro="favoritos" aria-pressed="false" hidden></button>
+                <div class="rolagem"><table data-tabela>
+                    <thead><tr>
+                        <th aria-sort="descending"><button data-ordem="pontos"></button></th>
+                        <th aria-sort="none"><button data-ordem="gols_pro"></button></th>
+                    </tr></thead>
+                    <tbody>${CLUBES.map(
+                        (clube) => `<tr data-sigla="${clube.sigla}" data-posicao="${clube.posicao}"
+                            data-zona="${clube.posicao < 3 ? 'libertadores' : ''}" data-pontos="${clube.pontos}"
+                            data-gols_pro="${clube.gols_pro}"><td><button data-favorito="${clube.sigla}"
+                            aria-pressed="false"></button></td></tr>`
+                    ).join('')}</tbody>
+                </table></div>
+            </section>
+            <button id="seguir" data-favorito="PAL" aria-pressed="false"><span>Seguir clube</span></button>
+            <section data-comparador>
+                <img data-escudo="a"><select data-lado="a">${opcoes('FLA').join('')}</select>
+                <img data-escudo="b"><select data-lado="b">${opcoes('PAL').join('')}</select>
+                <div data-resultado></div>
+                <script type="application/json" data-comparaveis>${JSON.stringify(CLUBES)}</script>
+            </section>
+        </body>`,
+        { runScripts: 'outside-only', pretendToBeVisual: true, url }
+    );
+    if (favoritos !== undefined) dom.window.localStorage.setItem('favoritos', favoritos);
     dom.window.eval(dashboardJs);
     dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
-    return dom;
+    const { document } = dom.window;
+    return {
+        window: dom.window,
+        document,
+        $: (seletor) => document.querySelector(seletor),
+        $$: (seletor) => [...document.querySelectorAll(seletor)],
+        clicar: (seletor) => document.querySelector(seletor).click(),
+        escolher(seletor, valor) {
+            const campo = document.querySelector(seletor);
+            if (campo.type === 'radio') campo.checked = true;
+            else campo.value = valor;
+            campo.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+        },
+        rodadasVisiveis: () =>
+            [...document.querySelectorAll('.rodada')].filter((p) => !p.hidden).map((p) => p.dataset.rodada),
+        linhas: () => [...document.querySelectorAll('tbody tr')].filter((l) => !l.hidden).map((l) => l.dataset.sigla)
+    };
 }
 
-test('mostra o aviso quando o prazo do resultado vence após o build', () => {
-    const dom = criarDOM(undefined, Date.now() - 1);
-    expect(dom.window.document.getElementById('late-results-warning').hidden).toBe(false);
-    expect(dom.window.document.querySelector('.classification-update').classList.contains('is-stale')).toBe(true);
-    dom.window.close();
-});
-
-test('linha da classificação mostra somente o nome do clube', () => {
-    const dom = criarDOM();
-    const clube = { ...dom.window.dadosClassificacao[0], estado: 'RJ' };
-    const linha = dom.window.brasileiraoDashboard.criarLinhaClassificacao(clube);
-    expect(linha.querySelector('.club-cell').textContent).toBe('Flamengo');
-    dom.window.close();
-});
-
-describe('Linha da Rodada', () => {
-    test('abre na rodada informada pela query string', () => {
-        const dom = criarDOM();
-        expect(dom.window.document.getElementById('round-heading').textContent).toContain('Rodada 2');
-        expect(dom.window.document.querySelectorAll('.match-card')).toHaveLength(1);
-        expect(dom.window.document.getElementById('round-trigger-label').textContent).toBe('Rodada 2 de 3');
-        dom.window.close();
+describe('rodadas', () => {
+    test('abre na rodada atual sem mexer no endereço', () => {
+        const pagina = abrir();
+        expect(pagina.rodadasVisiveis()).toEqual(['2']);
+        expect(pagina.$('[data-regua] input:checked').value).toBe('2');
+        expect(pagina.window.location.search).toBe('');
     });
 
-    test('query invalida retorna para a rodada atual', () => {
-        const dom = criarDOM('http://localhost/?rodada=99');
-        expect(dom.window.document.getElementById('round-heading').textContent).toContain('Rodada 1');
-        expect(dom.window.document.getElementById('round-empty').hidden).toBe(false);
-        dom.window.close();
+    test('abre na rodada pedida no endereço', () => {
+        expect(abrir({ url: 'http://localhost/2026/?rodada=3' }).rodadasVisiveis()).toEqual(['3']);
     });
 
-    test('botao seguinte atualiza rodada e URL', () => {
-        const dom = criarDOM('http://localhost/?rodada=1');
-        dom.window.document.getElementById('round-next').click();
-        expect(dom.window.location.search).toContain('rodada=2');
-        expect(dom.window.document.querySelectorAll('.match-card')).toHaveLength(1);
-        dom.window.close();
+    test.each(['0', '4', '1.5', 'abc', ''])('rodada inválida (%s) abre a atual', (rodada) => {
+        expect(abrir({ url: `http://localhost/?rodada=${rodada}` }).rodadasVisiveis()).toEqual(['2']);
     });
 
-    test('rodada selecionada altera os jogos sem substituir a classificação atual', () => {
-        const dom = criarDOM('http://localhost/?rodada=1');
-        dom.window.document.getElementById('round-next').click();
+    test('régua troca os jogos e guarda a rodada no endereço', () => {
+        const pagina = abrir({ url: 'http://localhost/2026/?time1=FLA' });
+        pagina.escolher('[data-regua] input[value="1"]');
+        expect(pagina.rodadasVisiveis()).toEqual(['1']);
+        expect(pagina.window.location.pathname).toBe('/2026/');
+        expect(pagina.window.location.search).toBe('?time1=FLA&rodada=1');
 
-        const primeiraLinha = dom.window.document.querySelector('#tabela-classificacao tbody tr');
-        expect(primeiraLinha.id).toBe('initial-row');
-        expect(primeiraLinha.dataset.sigla).toBe('FLA');
-        expect(primeiraLinha.dataset.pontos).toBe('54');
-        dom.window.close();
+        pagina.escolher('[data-regua] input[value="2"]');
+        expect(pagina.window.location.search).toBe('?time1=FLA');
     });
 
-    test('mantém a tabela atual mesmo quando a rodada não possui histórico', () => {
-        const dom = criarDOM('http://localhost/?rodada=3');
-
-        expect(dom.window.document.querySelectorAll('#tabela-classificacao tbody tr')).toHaveLength(2);
-        expect(dom.window.document.getElementById('classificacao-unavailable').hidden).toBe(true);
-        dom.window.close();
-    });
-
-    test('hash legado de graficos aponta para desempenho', () => {
-        const dom = criarDOM('http://localhost/#graficos');
-        expect(dom.window.location.hash).toBe('#desempenho');
-        dom.window.close();
-    });
-
-    test('lista de rodadas permite navegação por teclado', () => {
-        const dom = criarDOM('http://localhost/?rodada=1');
-        const trigger = dom.window.document.getElementById('round-trigger');
-        trigger.click();
-        const options = dom.window.document.querySelectorAll('.round-option');
-        options[0].focus();
-        options[0].dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
-        expect(dom.window.document.activeElement).toBe(options[1]);
-        options[1].dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-        expect(dom.window.location.search).toContain('rodada=2');
-        dom.window.close();
+    test('setas param nas pontas e anunciam a rodada', () => {
+        const pagina = abrir();
+        pagina.clicar('[data-passo="1"]');
+        expect(pagina.rodadasVisiveis()).toEqual(['3']);
+        expect(pagina.$('[data-passo="1"]').disabled).toBe(true);
+        expect(pagina.$('[data-passo="-1"]').disabled).toBe(false);
+        expect(pagina.$('[data-anuncio]').textContent).toBe('Rodada 3');
     });
 });
 
-describe('Interações preservadas', () => {
-    test('preserva a tabela renderizada no servidor na carga inicial', () => {
-        const dom = criarDOM('http://localhost/?rodada=1');
-        expect(dom.window.document.getElementById('initial-row')).not.toBeNull();
-        dom.window.close();
+describe('tabela', () => {
+    test('filtra por zona e volta para todos', () => {
+        const pagina = abrir();
+        pagina.clicar('[data-filtro="libertadores"]');
+        expect(pagina.linhas()).toEqual(['FLA', 'PAL']);
+        expect(pagina.$('[data-filtro="libertadores"]').getAttribute('aria-pressed')).toBe('true');
+        expect(pagina.$('[data-filtro="todos"]').getAttribute('aria-pressed')).toBe('false');
+
+        pagina.clicar('[data-filtro="todos"]');
+        expect(pagina.linhas()).toEqual(['FLA', 'PAL', 'SAN']);
     });
 
-    test('integra melhor ataque e melhor defesa sem repetir a liderança', () => {
-        const dom = criarDOM('http://localhost/?rodada=1');
-        const [dadosFlamengo, dadosPalmeiras] = dom.window.dadosClassificacao;
-        const classification = [
-            { ...dadosPalmeiras, posicao: 1, pontos: 13, vitorias: 4, saldo: 5 },
-            { ...dadosFlamengo, posicao: 2, pontos: 12, vitorias: 4, saldo: 4 }
-        ];
+    test('ordena nos dois sentidos e desempata pela classificação', () => {
+        const pagina = abrir();
+        pagina.clicar('[data-ordem="gols_pro"]');
+        expect(pagina.linhas()).toEqual(['FLA', 'PAL', 'SAN']);
+        pagina.clicar('[data-ordem="gols_pro"]');
+        expect(pagina.linhas()).toEqual(['SAN', 'PAL', 'FLA']);
+        expect(pagina.$$('th').map((th) => th.getAttribute('aria-sort'))).toEqual(['none', 'ascending']);
 
-        dom.window.dispatchEvent(
-            new dom.window.CustomEvent('brasileirao:classificacao', {
-                detail: { classificacao: classification, rodada: 2 }
-            })
-        );
-
-        const flamengo = dom.window.document.querySelector('tr[data-sigla="FLA"]');
-        const palmeiras = dom.window.document.querySelector('tr[data-sigla="PAL"]');
-        expect(palmeiras.querySelector('.club-achievement')).toBeNull();
-        expect(flamengo.querySelectorAll('.metric-record-label')[0].textContent).toBe('Melhor ataque');
-        expect(flamengo.querySelectorAll('.metric-record-label')[1].textContent).toBe('Melhor defesa');
-        expect(palmeiras.querySelector('.metric-record-label').textContent).toBe('Melhor defesa');
-        dom.window.close();
-    });
-
-    test('interface permanece clara e não cria controle de tema', () => {
-        const dom = criarDOM();
-        expect(dom.window.document.documentElement.dataset.theme).toBe('light');
-        expect(dom.window.document.getElementById('theme-toggle')).toBeNull();
-        dom.window.close();
-    });
-
-    test('busca, filtros, favoritos e estado vazio continuam funcionais', () => {
-        const dom = criarDOM();
-        const document = dom.window.document;
-        document.querySelector('[data-favorite="FLA"]').click();
-        expect(dom.window.localStorage.getItem('favoritos')).toBe('["FLA"]');
-        document.querySelector('[data-zona="favoritos"]').click();
-        expect(document.querySelector('tr[data-sigla="FLA"]').hidden).toBe(false);
-        expect(document.querySelector('tr[data-sigla="PAL"]').hidden).toBe(true);
-        document.querySelector('[data-zona="todas"]').click();
-        const search = document.getElementById('search-classificacao');
-        search.value = 'inexistente';
-        search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-        expect(document.getElementById('classificacao-empty').hidden).toBe(false);
-        dom.window.close();
-    });
-
-    test('comparador recupera seleção compartilhada e mantém a query da rodada', () => {
-        const dom = criarDOM('http://localhost/?rodada=2&time1=FLA&time2=PAL#comparador');
-        const document = dom.window.document;
-        expect(document.getElementById('cmp-time1').value).toBe('FLA');
-        expect(document.getElementById('cmp-time2').value).toBe('PAL');
-        expect(document.getElementById('cmp-result').textContent).toContain('Flamengo');
-        const second = document.getElementById('cmp-time2');
-        second.dispatchEvent(new dom.window.Event('change'));
-        expect(dom.window.location.search).toContain('rodada=2');
-        expect(dom.window.location.search).toContain('time1=FLA');
-        expect(dom.window.location.hash).toBe('#comparador');
-        dom.window.close();
+        pagina.clicar('[data-ordem="pontos"]');
+        expect(pagina.linhas()).toEqual(['FLA', 'PAL', 'SAN']);
     });
 });
 
-test('volta à rodada atual e preserva a comparação na URL', () => {
-    const dom = criarDOM('http://localhost/?rodada=2&time1=FLA&time2=PAL');
-    const current = dom.window.document.getElementById('round-current');
-    expect(current.hidden).toBe(false);
-    current.click();
-    expect(dom.window.document.getElementById('round-heading').textContent).toContain('Rodada 1');
-    expect(current.hidden).toBe(true);
-    expect(dom.window.location.search).not.toContain('rodada=');
-    expect(dom.window.location.search).toContain('time1=FLA');
-    dom.window.close();
-});
+describe('clubes seguidos', () => {
+    test('seguir marca todos os botões do clube, os jogos e salva a escolha', () => {
+        const pagina = abrir();
+        expect(pagina.$('[data-so-favoritos]').hidden).toBe(true);
 
-test('compara automaticamente ao selecionar dois clubes diferentes', () => {
-    const dom = criarDOM('http://localhost/?rodada=2');
-    const document = dom.window.document;
-    document.getElementById('cmp-time1').value = 'FLA';
-    const second = document.getElementById('cmp-time2');
-    second.value = 'PAL';
-    second.dispatchEvent(new dom.window.Event('change'));
-    expect(document.getElementById('cmp-result').textContent).toContain('Flamengo');
-    expect(dom.window.location.search).toContain('time2=PAL');
-    expect(dom.window.location.search).toContain('rodada=2');
-    dom.window.close();
-});
+        pagina.clicar('#seguir');
 
-test('abre o comparador com apenas o clube da página selecionado', () => {
-    const dom = criarDOM('http://localhost/?time1=PAL#comparador');
-    const document = dom.window.document;
-
-    expect(document.getElementById('cmp-time1').value).toBe('PAL');
-    expect(document.getElementById('cmp-time2').value).toBe('');
-    expect(document.querySelector('.compare-summary')).toBeNull();
-    dom.window.close();
-});
-
-test('Meus clubes filtra os jogos e acompanha as alterações de favoritos', () => {
-    const dom = criarDOM();
-    const document = dom.window.document;
-    const filter = document.getElementById('round-favorites');
-    const favorite = document.querySelector('[data-favorite="FLA"]');
-    const empty = document.getElementById('round-empty');
-    dom.window.dadosPartidas.push({
-        ...dom.window.dadosPartidas[0],
-        id: 3,
-        mandante: 'GRE',
-        visitante: 'COR'
+        expect(pagina.$$('[data-favorito="PAL"]').map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'true']);
+        expect(pagina.$('#seguir span').textContent).toBe('Seguindo');
+        expect(pagina.$$('li.is-favorito').map((jogo) => jogo.dataset.clubes)).toEqual(['PAL FLA', 'SAN PAL']);
+        expect(pagina.$('[data-so-favoritos]').hidden).toBe(false);
+        expect(JSON.parse(pagina.window.localStorage.getItem('favoritos'))).toEqual(['PAL']);
     });
 
-    expect(filter.hidden).toBe(false);
-    filter.click();
-    expect(filter.getAttribute('aria-pressed')).toBe('true');
-    expect(empty.textContent).toContain('Nenhum clube favorito');
-    expect(document.querySelectorAll('#round-track .match-card')).toHaveLength(0);
+    test('Meus clubes esconde os outros jogos e os dias que ficam vazios', () => {
+        const pagina = abrir({ favoritos: '["PAL"]' });
+        pagina.clicar('[data-so-favoritos]');
+        const [dia1, dia2] = pagina.$$('[data-rodada="2"] h3');
+        expect([dia1.hidden, dia2.hidden]).toEqual([false, true]);
 
-    favorite.click();
-    expect(empty.hidden).toBe(true);
-    expect(document.querySelector('[data-match-id="2"]')).not.toBeNull();
-    expect(document.querySelector('[data-match-id="3"]')).toBeNull();
+        pagina.clicar('#seguir');
+        expect(dia2.hidden).toBe(false);
+        expect(pagina.$('[data-so-favoritos]').hidden).toBe(true);
+    });
 
-    filter.click();
-    expect(document.querySelectorAll('#round-track .match-card')).toHaveLength(2);
-    dom.window.close();
+    test('deixar de seguir o último clube desfaz o filtro da tabela', () => {
+        const pagina = abrir({ favoritos: '["PAL"]' });
+        pagina.clicar('[data-filtro="favoritos"]');
+        expect(pagina.linhas()).toEqual(['PAL']);
+
+        pagina.clicar('#seguir');
+        expect(pagina.linhas()).toEqual(['FLA', 'PAL', 'SAN']);
+        expect(pagina.$('[data-filtro="favoritos"]').hidden).toBe(true);
+    });
+
+    test('clube que não disputa esta temporada continua salvo', () => {
+        const pagina = abrir({ favoritos: '["BOT"]' });
+        expect(pagina.$('[data-filtro="favoritos"]').hidden).toBe(true);
+        pagina.clicar('#seguir');
+        expect(JSON.parse(pagina.window.localStorage.getItem('favoritos'))).toEqual(['BOT', 'PAL']);
+    });
+
+    test.each(['{invalido', '{"a":1}', 'null'])('escolha salva ilegível (%s) não quebra a página', (favoritos) => {
+        expect(abrir({ favoritos }).linhas()).toEqual(['FLA', 'PAL', 'SAN']);
+    });
+});
+
+describe('comparador', () => {
+    const lados = (pagina) => [pagina.$('[data-lado="a"]').value, pagina.$('[data-lado="b"]').value];
+    const melhores = (pagina) =>
+        pagina
+            .$$('[data-resultado] > div')
+            .map((linha) => [...linha.querySelectorAll('b')].map((b) => b.classList.contains('is-melhor')));
+
+    test('começa com os dois primeiros e destaca o melhor de cada linha', () => {
+        const pagina = abrir();
+        expect(lados(pagina)).toEqual(['FLA', 'PAL']);
+        // Vitorias empatadas nao tem melhor; menos gols sofridos e melhor.
+        expect(melhores(pagina)).toEqual([
+            [true, false],
+            [false, false],
+            [true, false],
+            [false, true],
+            [true, false]
+        ]);
+    });
+
+    test('recupera a comparação compartilhada', () => {
+        expect(lados(abrir({ url: 'http://localhost/?time1=SAN&time2=FLA#comparador' }))).toEqual(['SAN', 'FLA']);
+    });
+
+    test.each([
+        ['time1=PAL', ['PAL', 'FLA']],
+        ['time1=SAN', ['SAN', 'PAL']],
+        ['time1=XXX&time2=YYY', ['FLA', 'PAL']],
+        ['time1=SAN&time2=SAN', ['SAN', 'PAL']]
+    ])('%s nunca compara um clube com ele mesmo', (busca, esperado) => {
+        expect(lados(abrir({ url: `http://localhost/?${busca}` }))).toEqual(esperado);
+    });
+
+    test('trocar o clube atualiza escudo, endereço e opções disponíveis', () => {
+        const pagina = abrir({ url: 'http://localhost/?rodada=3' });
+        pagina.escolher('[data-lado="b"]', 'SAN');
+        expect(pagina.$('[data-escudo="b"]').getAttribute('src')).toBe('/SAN.png');
+        expect(pagina.window.location.search).toBe('?rodada=3&time1=FLA&time2=SAN');
+        expect(pagina.$('[data-lado="a"] option[value="SAN"]').disabled).toBe(true);
+        expect(pagina.$('[data-lado="a"] option[value="PAL"]').disabled).toBe(false);
+    });
+});
+
+test('aviso de atraso aparece quando o prazo vence depois da publicação', () => {
+    expect(abrir({ prazo: Date.now() + 60_000 }).$('[data-prazo]').hidden).toBe(true);
+    expect(abrir({ prazo: Date.now() - 1 }).$('[data-prazo]').hidden).toBe(false);
+});
+
+test('seletor de temporadas fecha ao clicar fora e com Escape', () => {
+    const pagina = abrir();
+    const seletor = pagina.$('[data-temporadas]');
+    pagina.document.body.click();
+    expect(seletor.open).toBe(false);
+
+    seletor.open = true;
+    seletor.dispatchEvent(new pagina.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(seletor.open).toBe(false);
+});
+
+test('página sem rodadas, tabela nem comparador carrega sem erro', () => {
+    const dom = new JSDOM('<!DOCTYPE html><body><h1>Bola fora</h1></body>', { runScripts: 'outside-only' });
+    expect(() => {
+        dom.window.eval(dashboardJs);
+        dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+    }).not.toThrow();
 });

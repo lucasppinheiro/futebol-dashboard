@@ -1,0 +1,21 @@
+{% macro escudo(clube, tamanho=28) -%}
+<img src="{{ asset_url(clube.escudo) }}" alt="" width="{{ tamanho }}" height="{{ tamanho }}" loading="lazy" decoding="async">
+{%- endmacro %}
+
+{% macro placar(partida) -%}
+{%- if partida.tem_placar -%}
+<b>{{ partida.placar.mandante }}</b><span class="jogo-x">×</span><b>{{ partida.placar.visitante }}</b>
+{%- elif partida.hora and not partida.aviso -%}
+<span class="jogo-hora">{{ partida.hora }}</span>
+{%- else -%}
+<span class="jogo-x">×</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro jogo(partida, raiz) %}
+<li class="jogo" data-clubes="{{ partida.mandante }} {{ partida.visitante }}">
+<a class="jogo-clube jogo-mandante" href="{{ site_url(raiz ~ 'time/' ~ partida.mandante ~ '/') }}"><span>{{ partida.mandante_time.time }}</span>{{ escudo(partida.mandante_time) }}</a>
+<span class="jogo-centro">{{ placar(partida) }}{% if partida.aviso %}<small>{{ partida.aviso }}</small>{% endif %}</span>
+<a class="jogo-clube jogo-visitante" href="{{ site_url(raiz ~ 'time/' ~ partida.visitante ~ '/') }}">{{ escudo(partida.visitante_time) }}<span>{{ partida.visitante_time.time }}</span></a>
+</li>
+{% endmacro %}

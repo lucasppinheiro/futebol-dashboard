@@ -1,7 +1,6 @@
 from typing import Any
 
-from club_assets import aplicar_escudos_locais
-from club_identity import nome_popular_cbf, uf_cbf
+from clubes import aplicar_cadastro, clube_por_sigla
 from dados_schema import DadosInvalidosError
 
 POSICOES_MAPA: dict[str, str] = {
@@ -72,11 +71,7 @@ def _validar_forma_dashboard(dados: Any) -> None:
 def normalizar_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
     _validar_forma_dashboard(dados)
     classificacao = dados.get("classificacao")
-    for time in classificacao:
-        sigla = str(time.get("sigla") or "").upper()
-        time["time"] = nome_popular_cbf(sigla, str(time.get("time") or ""))
-        time["estado"] = uf_cbf(sigla, str(time.get("estado") or ""))
-    aplicar_escudos_locais(classificacao)
+    aplicar_cadastro(classificacao)
     classificacao.sort(key=lambda time: _safe_int(time.get("posicao"), 10**9))
 
     info = dados.get("info")
@@ -91,8 +86,9 @@ def normalizar_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
 
     artilharia = dados.get("artilharia")
     for jogador in artilharia:
-        sigla = str(jogador.get("sigla") or "").upper()
-        jogador["time"] = nome_popular_cbf(sigla, str(jogador.get("time") or ""))
+        clube = clube_por_sigla(jogador.get("sigla"))
+        if clube:
+            jogador["time"] = clube.nome
         jogador["posicao"] = normalizar_posicao_jogador(jogador.get("posicao"))
 
     ordenar_artilharia(artilharia)
@@ -106,28 +102,7 @@ def normalizar_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
         )
     )
 
-    historico = dados.setdefault("classificacao_por_rodada", {})
-    if not isinstance(historico, dict):
-        raise DadosInvalidosError("classificacao_por_rodada deve ser objeto")
-    for classificacao_historica in historico.values():
-        if not isinstance(classificacao_historica, list):
-            continue
-        for time in classificacao_historica:
-            if not isinstance(time, dict):
-                continue
-            sigla = str(time.get("sigla") or "").upper()
-            time["time"] = nome_popular_cbf(sigla, str(time.get("time") or ""))
-            time["estado"] = uf_cbf(sigla, str(time.get("estado") or ""))
-        aplicar_escudos_locais(classificacao_historica)
-        classificacao_historica.sort(key=lambda time: _safe_int(time.get("posicao"), 10**9))
-
-    rodada_atual = _safe_int(info.get("rodada_atual"))
-    if classificacao and rodada_atual > 0:
-        historico[str(rodada_atual)] = classificacao
-    dados.setdefault(
-        "historico_desatualizado",
-        any(str(rodada) not in historico for rodada in range(1, rodada_atual)),
-    )
+    houve_jogos = any(_safe_int(time.get("jogos")) for time in classificacao)
 
     fonte_legada = str(dados.get("fonte") or "Fonte não informada")
     dados.setdefault(
@@ -141,9 +116,8 @@ def normalizar_dados_dashboard(dados: dict[str, Any]) -> dict[str, Any]:
     dados.setdefault("agenda_desatualizada", not bool(partidas))
 
     if classificacao:
-        info["lider"] = classificacao[0].get("time")
-    if artilharia:
-        info["artilheiro"] = artilharia[0].get("jogador")
-        info["artilheiro_gols"] = artilharia[0].get("gols")
+        info["lider"] = classificacao[0].get("time") if houve_jogos else None
+    info["artilheiro"] = artilharia[0].get("jogador") if artilharia else None
+    info["artilheiro_gols"] = artilharia[0].get("gols") if artilharia else 0
 
     return dados

@@ -12,12 +12,7 @@ export default [
             ecmaVersion: 2022,
             sourceType: 'script',
             globals: {
-                ...globals.browser,
-                Chart: 'readonly',
-                timeData: 'readonly',
-                todosClassificacao: 'readonly',
-                dadosClassificacao: 'readonly',
-                dadosArtilharia: 'readonly'
+                ...globals.browser
             }
         }
     },

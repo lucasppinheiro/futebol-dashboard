@@ -1,4 +1,5 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 
@@ -9,14 +10,17 @@ const python =
         ? path.join(workspace, '.venv', 'Scripts', 'python.exe')
         : path.join(workspace, '.venv', 'bin', 'python'));
 
-async function esperarServidor(server, output) {
+// Um servidor por estado da temporada, com dados sinteticos relativos a hoje.
+const SERVIDORES = { pre: 5179, andamento: 5180 };
+
+async function esperarServidor(server, output, porta) {
     const deadline = Date.now() + 30_000;
     while (Date.now() < deadline) {
         if (server.exitCode !== null) {
             throw new Error(`Servidor Flask encerrou antes dos testes.\n${output.join('')}`);
         }
         try {
-            const response = await fetch('http://127.0.0.1:5179/api/health');
+            const response = await fetch(`http://127.0.0.1:${porta}/api/health`);
             if (response.ok) return;
         } catch {
             // O processo ainda está inicializando.
@@ -45,29 +49,48 @@ async function encerrarServidor(server) {
     }
 }
 
-module.exports = async () => {
-    if (!fs.existsSync(python)) throw new Error(`Python do ambiente virtual não encontrado: ${python}`);
+async function iniciarServidor(estado, porta, diretorio) {
+    const dados = path.join(diretorio, estado);
+    execFileSync(python, ['-m', 'tests.fabrica', dados, estado], { cwd: workspace, windowsHide: true });
     const output = [];
     const server = spawn(python, ['app.py'], {
         cwd: workspace,
         env: {
             ...process.env,
+            DATA_PATH: path.join(dados, 'brasileirao.json'),
             DATA_AUTO_REFRESH_HOURS: '0',
             FLASK_DEBUG: '0',
             FLASK_HOST: '127.0.0.1',
-            FLASK_PORT: '5179'
+            FLASK_PORT: String(porta)
         },
         stdio: ['ignore', 'pipe', 'pipe'],
         windowsHide: true
     });
     server.stdout.on('data', (chunk) => output.push(chunk.toString()));
     server.stderr.on('data', (chunk) => output.push(chunk.toString()));
-
     try {
-        await esperarServidor(server, output);
+        await esperarServidor(server, output, porta);
     } catch (error) {
         await encerrarServidor(server);
         throw error;
     }
-    return () => encerrarServidor(server);
+    return server;
+}
+
+module.exports = async () => {
+    if (!fs.existsSync(python)) throw new Error(`Python do ambiente virtual não encontrado: ${python}`);
+    const diretorio = fs.mkdtempSync(path.join(os.tmpdir(), 'brasileirao-e2e-'));
+    const resultados = await Promise.allSettled(
+        Object.entries(SERVIDORES).map(([estado, porta]) => iniciarServidor(estado, porta, diretorio))
+    );
+    const encerrar = async () => {
+        await Promise.all(resultados.filter(({ value }) => value).map(({ value }) => encerrarServidor(value)));
+        fs.rmSync(diretorio, { recursive: true, force: true });
+    };
+    const falha = resultados.find(({ status }) => status === 'rejected');
+    if (falha) {
+        await encerrar();
+        throw falha.reason;
+    }
+    return encerrar;
 };

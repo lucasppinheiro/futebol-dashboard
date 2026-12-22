@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% from '_jogos.html' import escudo %}
+{% set encerrada = dados.info.campeonato_finalizado %}
+{% set tem_campanha = clube.jogos > 0 %}
+
+{% block titulo %}{{ clube.time }} no Brasileirão {{ temporada }}{% endblock %}
+{% block meta %}
+    {% set descricao %}{% if tem_campanha %}Campanha, resultados e artilheiros do {{ clube.time }} no Brasileirão {{ temporada }}.{% else %}Todos os jogos do {{ clube.time }} no Brasileirão {{ temporada }}, em casa e fora.{% endif %}{% endset %}
+    <meta name="description" content="{{ descricao }}">
+    <link rel="canonical" href="{{ public_url(raiz ~ 'time/' ~ clube.sigla ~ '/') }}">
+    <meta property="og:title" content="{{ clube.time }} no Brasileirão {{ temporada }}">
+    <meta property="og:description" content="{{ descricao }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ public_url(raiz ~ 'time/' ~ clube.sigla ~ '/') }}">
+    <meta property="og:image" content="{{ public_url('static/img/og-brasileirao.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block menu %}
+            <nav class="menu" aria-label="Temporada {{ temporada }}">
+                <a href="{{ site_url(raiz ~ '#rodada') }}">Jogos</a>
+                <a href="{{ site_url(raiz ~ '#classificacao') }}">Tabela</a>
+                {% if dados.info.lider %}<a href="{{ site_url(raiz ~ '#artilharia') }}">Artilharia</a>{% endif %}
+            </nav>
+{% endblock %}
+
+{% macro confronto(titulo, partida) %}
+<div class="confronto">
+    <h2>{{ titulo }}</h2>
+    <a class="confronto-rival" href="{{ site_url(raiz ~ 'time/' ~ partida.adversario.sigla ~ '/') }}">{{ escudo(partida.adversario, 44) }}<span><strong>{{ partida.adversario.time }}</strong><small>{{ 'Em casa' if partida.em_casa else 'Fora' }}, rodada {{ partida.rodada }}</small></span></a>
+    {% if partida.encerrada %}
+    <p class="confronto-placar"><span class="so-leitor">{{ clube.time }} </span>{{ partida.placar.mandante if partida.em_casa else partida.placar.visitante }} × {{ partida.placar.visitante if partida.em_casa else partida.placar.mandante }}</p>
+    {% endif %}
+    <p class="nota">{{ partida.dia_extenso }}{% if not partida.encerrada %}, {{ 'às ' ~ partida.hora if partida.hora else 'horário a definir' }}{% endif %}</p>
+</div>
+{% endmacro %}
+
+{% block conteudo %}
+    <main id="conteudo">
+        <section class="camisa" style="--cor-clube: {{ clube.cor }}; --tinta-clube: {{ clube.cor | tinta_sobre }}" aria-labelledby="titulo">
+            <div class="folha camisa-linha">
+                <span class="camisa-escudo">{{ escudo(clube, 112) }}</span>
+                <div>
+                    <h1 id="titulo">{{ clube.time }}</h1>
+                    <p>{% if not tem_campanha %}Brasileirão {{ temporada }}, {{ 'em casa' if proximo_jogo and proximo_jogo.em_casa else 'fora' }} na estreia{% elif encerrada and clube.posicao == 1 %}Campeão de {{ temporada }} com {{ clube.pontos }} pontos{% elif encerrada %}{{ clube.posicao }}º lugar em {{ temporada }} com {{ clube.pontos }} pontos{% if clube.zona and clube.zona.id != 'rebaixamento' %}, vaga na {{ clube.zona.nome }}{% if clube.vaga_por_copa %} como {{ clube.vaga_por_copa }}{% endif %}{% endif %}{% else %}{{ clube.posicao }}º lugar com {{ clube.pontos }} {{ 'ponto' if clube.pontos == 1 else 'pontos' }}{% endif %}</p>
+                </div>
+                <button class="seguir" type="button" data-favorito="{{ clube.sigla }}" aria-pressed="false"><svg aria-hidden="true"><use href="#i-estrela"></use></svg><span>Seguir clube</span></button>
+            </div>
+        </section>
+
+        <div class="folha grade grade-clube">
+            <div class="clube-lateral">
+                {% if proximo_jogo %}{{ confronto('Estreia' if not tem_campanha else 'Próximo jogo', proximo_jogo) }}{% endif %}
+                {% if ultimo_jogo %}{{ confronto('Último jogo', ultimo_jogo) }}{% endif %}
+
+                {% if campanhas %}
+                <section aria-labelledby="titulo-campanha">
+                    <h2 id="titulo-campanha">Campanha</h2>
+                    <table class="tabela tabela-campanha">
+                        <thead><tr><th scope="col"><span class="so-leitor">Recorte</span></th><th scope="col"><abbr title="Pontos">P</abbr></th><th scope="col"><abbr title="Jogos">J</abbr></th><th scope="col"><abbr title="Vitórias">V</abbr></th><th scope="col"><abbr title="Empates">E</abbr></th><th scope="col"><abbr title="Derrotas">D</abbr></th><th scope="col"><abbr title="Gols pró">GP</abbr></th><th scope="col"><abbr title="Gols contra">GC</abbr></th><th scope="col"><abbr title="Aproveitamento">%</abbr></th></tr></thead>
+                        <tbody>
+                            {% for linha in [clube] + campanhas %}
+                            <tr><th scope="row">{{ linha.recorte or 'Total' }}</th><td class="t-pontos">{{ linha.pontos }}</td><td>{{ linha.jogos }}</td><td>{{ linha.vitorias }}</td><td>{{ linha.empates }}</td><td>{{ linha.derrotas }}</td><td>{{ linha.gols_pro }}</td><td>{{ linha.gols_contra }}</td><td>{{ linha.aproveitamento | numero(0) }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </section>
+                {% endif %}
+
+                {% if goleadores %}
+                <section aria-labelledby="titulo-goleadores">
+                    <h2 id="titulo-goleadores">Entre os artilheiros</h2>
+                    <ol class="goleadores goleadores-clube">
+                        {% for jogador in goleadores %}
+                        <li><span class="goleador-pos">{{ jogador.colocacao }}º</span><span class="goleador-nome"><strong>{{ jogador.jogador }}</strong></span><span class="goleador-gols">{{ jogador.gols }}<span class="so-leitor"> gols</span></span></li>
+                        {% endfor %}
+                    </ol>
+                </section>
+                {% endif %}
+
+                {% if outras_campanhas %}
+                <section aria-labelledby="titulo-outras">
+                    <h2 id="titulo-outras">Outras temporadas</h2>
+                    <ul class="outras">
+                        {% for campanha in outras_campanhas %}
+                        <li><a href="{{ campanha.url }}">{{ campanha.ano }}: {{ 'campeão' if campanha.encerrada and campanha.clube.posicao == 1 else campanha.clube.posicao ~ 'º lugar' }}, {{ campanha.clube.pontos }} pontos</a></li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+                {% if tem_campanha %}<p><a class="botao" href="{{ site_url(raiz ~ '?time1=' ~ clube.sigla ~ '#comparador') }}">Comparar com outro clube</a></p>{% endif %}
+            </div>
+
+            <div class="clube-jogos">
+                {% if trajetoria %}
+                <section aria-labelledby="titulo-trajetoria">
+                    <h2 id="titulo-trajetoria">Posição a cada rodada</h2>
+                    {% set total = dados.info.rodadas_total %}
+                    {% set ultimo = dados.info.times_total %}
+                    {% set posicoes = trajetoria | map(attribute='posicao') | list %}
+                    <figure class="trajetoria">
+                        <svg viewBox="0 0 {{ total - 1 }} {{ ultimo - 1 }}" preserveAspectRatio="none" role="img" aria-label="Melhor posição: {{ posicoes | min }}º. Pior posição: {{ posicoes | max }}º. Posição mais recente: {{ posicoes | last }}º.">
+                            {% for zona in zonas %}<rect class="zona-{{ zona.id }}" x="0" y="{{ [zona.inicio - 1.5, 0] | max }}" width="{{ total - 1 }}" height="{{ [zona.fim - 0.5, ultimo - 1] | min - [zona.inicio - 1.5, 0] | max }}"></rect>{% endfor %}
+                            <polyline points="{% for ponto in trajetoria %}{{ ponto.rodada - 1 }},{{ ponto.posicao - 1 }} {% endfor %}"></polyline>
+                        </svg>
+                        <span class="trajetoria-atual" aria-hidden="true" style="--x: {{ ((trajetoria[-1].rodada - 1) / (total - 1)) | round(4) }}; --y: {{ ((posicoes[-1] - 1) / (ultimo - 1)) | round(4) }}">{{ posicoes[-1] }}º</span>
+                        <span class="trajetoria-topo">1º</span><span class="trajetoria-base">{{ ultimo }}º</span>
+                        <p class="trajetoria-rodadas" aria-hidden="true"><span>Rodada 1</span><span>Rodada {{ total }}</span></p>
+                        <figcaption>{% for zona in zonas %}<span><i class="zona-{{ zona.id }}" aria-hidden="true"></i>{{ zona.nome }}</span>{% endfor %}</figcaption>
+                    </figure>
+                </section>
+                {% endif %}
+
+                <section aria-labelledby="titulo-jogos">
+                    <h2 id="titulo-jogos">Todos os jogos</h2>
+                    <div class="turnos">
+                        {% for turno in turnos if turno.partidas %}
+                        <div>
+                            <h3>{{ turno.titulo }}</h3>
+                            <ol class="calendario">
+                                {% for partida in turno.partidas %}
+                                <li{% if proximo_jogo and partida.id == proximo_jogo.id %} class="is-proximo"{% endif %}>
+                                    <span class="cal-rodada"><span class="so-leitor">Rodada </span>{{ partida.rodada }}</span>
+                                    <time datetime="{{ partida.dia.isoformat() }}">{{ partida.data_curta }}</time>
+                                    <a href="{{ site_url(raiz ~ 'time/' ~ partida.adversario.sigla ~ '/') }}">{{ escudo(partida.adversario, 24) }}<span>{{ partida.adversario.time }}</span></a>
+                                    <span class="cal-mando">{{ 'casa' if partida.em_casa else 'fora' }}</span>
+                                    <span class="cal-placar">{% if partida.encerrada %}<i class="r-{{ partida.resultado }}">{{ partida.resultado }}</i>{{ partida.placar.mandante if partida.em_casa else partida.placar.visitante }} × {{ partida.placar.visitante if partida.em_casa else partida.placar.mandante }}{% elif partida.aviso %}{{ partida.aviso }}{% elif partida.hora %}{{ partida.hora }}{% endif %}</span>
+                                </li>
+                                {% endfor %}
+                            </ol>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if not encerrada and turnos | map(attribute='partidas') | sum(start=[]) | selectattr('hora', 'none') | list %}<p class="nota">Jogos sem horário têm só a data-base divulgada pela CBF. Dias e horários ainda serão confirmados.</p>{% endif %}
+                </section>
+            </div>
+        </div>
+    </main>
+{% endblock %}

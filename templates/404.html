@@ -1,28 +1,15 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-theme="light" data-ui="brasileirao-dashboard">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página não encontrada | Brasileirão Dashboard</title>
-    <meta name="description" content="O endereço solicitado não existe no Brasileirão Dashboard.">
+{% extends 'base.html' %}
+{% block titulo %}Página não encontrada | Brasileirão{% endblock %}
+{% block meta %}
+    <meta name="description" content="Este endereço não existe no Brasileirão.">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" href="{{ site_url('static/img/favicon.svg') }}" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="{{ asset_url('static/css/dashboard.css') }}">
-</head>
-
-<body class="not-found-page">
-    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-    <main id="main-content" class="not-found">
-        <div class="edition-shell not-found-grid">
-            <div><span class="eyebrow">Erro 404 · Brasileirão {% if dados %}{{ dados.info.temporada }}{% endif %}</span><h1>Página não encontrada.</h1></div>
-            <div class="not-found-copy"><p>O endereço que você tentou abrir não existe. Pode ser um link antigo ou a página de um clube que não está na Série A.</p><a href="{{ site_url() }}" class="not-found-action">Voltar ao Dashboard <span aria-hidden="true">→</span></a></div>
+{% endblock %}
+{% block conteudo %}
+    <main id="conteudo" class="perdida">
+        <div class="folha">
+            <h1>Bola fora</h1>
+            <p>Esta página não existe. O link pode ser antigo ou de um clube que não disputou a Série A.</p>
+            <a class="botao" href="{{ site_url() }}">Ver jogos e tabela</a>
         </div>
     </main>
-</body>
-
-</html>
+{% endblock %}

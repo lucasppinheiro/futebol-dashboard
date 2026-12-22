@@ -2,6 +2,7 @@ import pytest
 
 from dados_schema import DadosInvalidosError
 from normalizacao import normalizar_dados_dashboard, normalizar_posicao_jogador
+from tests.fabrica import fabricar_temporada
 
 
 def test_normaliza_posicoes_em_ingles_para_portugues():
@@ -130,3 +131,21 @@ def test_normaliza_ordem_das_partidas_por_rodada_data_e_id():
     normalizar_dados_dashboard(dados)
 
     assert [partida["id"] for partida in dados["partidas"]] == [1, 2, 3]
+
+
+def test_pre_temporada_nao_tem_lider():
+    dados = normalizar_dados_dashboard(fabricar_temporada("2027", rodadas=0))
+
+    assert dados["info"]["lider"] is None
+    assert dados["info"]["artilheiro"] is None
+
+
+def test_nomes_antigos_salvos_sao_trocados_pelos_do_cadastro():
+    dados = fabricar_temporada("2026", rodadas=2)
+    next(clube for clube in dados["classificacao"] if clube["sigla"] == "CAP")["time"] = "Athletico Paranaense"
+
+    normalizar_dados_dashboard(dados)
+
+    nomes = {clube["time"] for clube in dados["classificacao"]}
+    assert "Athletico-PR" in nomes
+    assert "Athletico Paranaense" not in nomes
